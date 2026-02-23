@@ -1,0 +1,3211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Işık Odyoloji Merkezi | Kulaklık Risk Analizi & Farkındalık Platformu</title>
+  <meta name="description" content="Işık Odyoloji Merkezi kulaklık kullanım risk analizi, bilinçlendirme ve takip platformu. Risk puanı hesapla, geçmişini takip et, öneri planı al." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <style>
+    :root{
+      --bg:#071126;
+      --bg2:#0d1b34;
+      --card:#0f1f3c;
+      --card-soft:#12254a;
+      --line:rgba(255,255,255,.10);
+      --text:#eaf1ff;
+      --muted:#9fb0d3;
+      --primary:#3b82f6;
+      --primary2:#06b6d4;
+      --success:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow:0 18px 36px rgba(0,0,0,.32);
+      --container:1200px;
+      --nav-h:74px;
+    }
+    body.light{
+      --bg:#f6f8fe;
+      --bg2:#edf3ff;
+      --card:#ffffff;
+      --card-soft:#f7faff;
+      --line:rgba(17,24,39,.08);
+      --text:#111827;
+      --muted:#64748b;
+      --shadow:0 14px 28px rgba(17,24,39,.08);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 350px at 10% -10%, rgba(59,130,246,.22), transparent 60%),
+        radial-gradient(900px 350px at 110% 0%, rgba(6,182,212,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--container), calc(100% - 28px)); margin-inline:auto}
+    .hidden{display:none!important}
+    .muted{color:var(--muted)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:8px 12px; border-radius:999px;
+      color:var(--muted); font-weight:700; font-size:.88rem;
+    }
+    body.light .pill{background:#f8fbff}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 10px rgba(34,197,94,.7)}
+    .tag{
+      border:1px solid var(--line); border-radius:999px;
+      padding:5px 10px; color:var(--muted); font-size:.8rem; font-weight:700;
+      background:rgba(255,255,255,.02);
+    }
+
+    /* progress */
+    #scrollProgress{
+      position:fixed; left:0; top:0; height:3px; width:0%;
+      z-index:2000; background:linear-gradient(90deg,var(--primary),var(--primary2));
+      box-shadow:0 0 18px rgba(59,130,246,.45);
+    }
+
+    /* nav */
+    .nav-wrap{
+      position:sticky; top:0; z-index:1000;
+      border-bottom:1px solid var(--line);
+      backdrop-filter: blur(12px);
+      background:rgba(7,17,38,.68);
+    }
+    body.light .nav-wrap{background:rgba(246,248,254,.82)}
+    .nav{
+      height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .brand-logo{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      box-shadow:0 10px 22px rgba(59,130,246,.28);
+      color:#fff; font-weight:900;
+    }
+    .brand-text small{display:block; color:var(--muted); font-weight:700; margin-top:-2px}
+
+    .nav-links{display:flex; align-items:center; gap:6px}
+    .nav-links a{
+      color:var(--muted); font-weight:700; font-size:.94rem;
+      padding:10px 12px; border-radius:12px; transition:.2s ease;
+    }
+    .nav-links a:hover{background:rgba(255,255,255,.04); color:var(--text)}
+    body.light .nav-links a:hover{background:#f2f6ff}
+
+    .nav-actions{display:flex; align-items:center; gap:8px}
+    .btn, .icon-btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      border-radius:12px;
+      cursor:pointer;
+      transition:.2s ease;
+      font-weight:700;
+    }
+    body.light .btn, body.light .icon-btn{background:#fff}
+    .btn{
+      min-height:42px; padding:0 14px; display:inline-flex; align-items:center; gap:8px;
+    }
+    .icon-btn{
+      width:42px; height:42px; display:grid; place-items:center;
+    }
+    .btn:hover,.icon-btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .btn-primary{
+      border:none; color:#fff;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      box-shadow:0 10px 20px rgba(59,130,246,.28);
+    }
+    .btn-danger{background:rgba(239,68,68,.08); color:#fecaca; border:1px solid rgba(239,68,68,.22)}
+    body.light .btn-danger{color:#b91c1c}
+    .menu-toggle{display:none}
+
+    /* hero */
+    .hero{padding:34px 0 18px}
+    .hero-grid{
+      display:grid; grid-template-columns:1.05fr .95fr; gap:16px;
+      align-items:stretch;
+    }
+    .hero-card, .panel{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border-radius:22px;
+      box-shadow:var(--shadow);
+    }
+    body.light .hero-card, body.light .panel{
+      background:linear-gradient(180deg, #fff, #fbfdff);
+    }
+    .hero-left{
+      padding:18px;
+      display:flex; flex-direction:column; gap:14px;
+      min-height:460px;
+      position:relative; overflow:hidden;
+    }
+    .hero-left::before{
+      content:"";
+      position:absolute; inset:auto -80px -80px auto;
+      width:260px; height:260px; border-radius:50%;
+      background:radial-gradient(circle, rgba(59,130,246,.20), transparent 65%);
+      pointer-events:none;
+    }
+    .hero-title{
+      font-size:clamp(1.9rem, 4vw, 3rem);
+      line-height:1.05; margin:0; letter-spacing:-.8px;
+    }
+    .gradient{
+      background:linear-gradient(135deg, #fff 0%, #cbe4ff 40%, #93c5fd 75%, #67e8f9 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    body.light .gradient{
+      background:linear-gradient(135deg, #111827, #2563eb, #0891b2);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero-sub{margin:0; color:var(--muted); max-width:62ch}
+
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px}
+    .hero-stats{
+      margin-top:auto;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    }
+    .micro-card{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      border-radius:14px; padding:12px;
+    }
+    body.light .micro-card{background:#f8fbff}
+    .micro-card .label{font-size:.82rem; color:var(--muted); font-weight:700}
+    .micro-card .value{font-size:1.25rem; font-weight:800; margin-top:3px}
+    .micro-card .sub{font-size:.8rem; color:var(--muted)}
+
+    .hero-right{
+      padding:14px;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+      gap:12px;
+      min-height:460px;
+    }
+    .quick-risk-box{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(255,255,255,.03);
+    }
+    body.light .quick-risk-box{background:#f8fbff}
+    .quick-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .field{display:grid; gap:6px}
+    .field label{font-size:.85rem; color:var(--muted); font-weight:700}
+    .field input, .field select, .field textarea{
+      border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--text);
+      border-radius:12px; padding:10px 12px; outline:none;
+    }
+    body.light .field input, body.light .field select, body.light .field textarea{background:#fff}
+    .field input:focus, .field select:focus, .field textarea:focus{
+      border-color:rgba(59,130,246,.45); box-shadow:0 0 0 4px rgba(59,130,246,.12);
+    }
+    .quick-result{
+      display:grid; grid-template-columns:110px 1fr; gap:12px; align-items:center;
+      border:1px dashed var(--line); border-radius:14px; padding:12px;
+    }
+    .gauge{
+      width:100px; height:100px; border-radius:50%;
+      background:conic-gradient(var(--primary) 0deg, rgba(255,255,255,.08) 0deg);
+      display:grid; place-items:center; position:relative;
+    }
+    .gauge::after{
+      content:"";
+      position:absolute; inset:10px; border-radius:50%;
+      background:linear-gradient(180deg,var(--card), var(--card-soft));
+      border:1px solid var(--line);
+    }
+    body.light .gauge::after{
+      background:linear-gradient(180deg,#fff,#f7fbff);
+    }
+    .gauge span{
+      position:relative; z-index:1;
+      font-weight:900; font-size:1.05rem;
+    }
+    .risk-badge{
+      display:inline-flex; align-items:center; gap:8px;
+      border-radius:999px; padding:7px 10px;
+      font-weight:800; font-size:.82rem;
+      border:1px solid var(--line);
+    }
+    .risk-low{background:rgba(34,197,94,.08); color:#86efac}
+    .risk-mid{background:rgba(245,158,11,.10); color:#fcd34d}
+    .risk-high{background:rgba(249,115,22,.10); color:#fdba74}
+    .risk-veryhigh{background:rgba(239,68,68,.10); color:#fca5a5}
+    body.light .risk-low{color:#15803d}
+    body.light .risk-mid{color:#b45309}
+    body.light .risk-high{color:#c2410c}
+    body.light .risk-veryhigh{color:#b91c1c}
+
+    /* sections */
+    section{padding:26px 0}
+    .section-head{
+      display:flex; align-items:end; justify-content:space-between; gap:10px;
+      margin-bottom:12px;
+    }
+    .section-head h2{margin:0; font-size:clamp(1.15rem,2vw,1.7rem); letter-spacing:-.3px}
+    .section-head p{margin:5px 0 0; color:var(--muted)}
+    .grid{
+      display:grid; gap:12px;
+    }
+    .grid-2{grid-template-columns:1.1fr .9fr}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+
+    /* app shell */
+    .app-shell{
+      display:grid; grid-template-columns:260px 1fr; gap:12px;
+    }
+    .sidebar{
+      padding:12px;
+      position:sticky; top:calc(var(--nav-h) + 12px);
+      align-self:start;
+    }
+    .side-title{
+      font-size:.82rem; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.8px;
+      margin:2px 0 8px;
+    }
+    .side-nav{display:grid; gap:6px}
+    .side-nav button{
+      width:100%;
+      text-align:left;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer; font-weight:700;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    body.light .side-nav button{background:#fff}
+    .side-nav button.active{
+      background:linear-gradient(135deg, rgba(59,130,246,.16), rgba(6,182,212,.12));
+      border-color:rgba(59,130,246,.22);
+    }
+    .side-footer{
+      margin-top:12px; border-top:1px solid var(--line); padding-top:12px;
+      display:grid; gap:8px;
+    }
+    .clinic-mini{
+      border:1px solid var(--line); border-radius:12px; padding:10px; background:rgba(255,255,255,.02)
+    }
+
+    .main-panels{display:grid; gap:12px}
+    .tab-panel{padding:14px}
+    .tab-panel.hidden{display:none!important}
+
+    /* auth strip */
+    .auth-strip{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      padding:12px; border-radius:16px; border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      margin-bottom:10px;
+    }
+    .auth-status{display:flex; align-items:center; gap:10px}
+    .avatar{
+      width:38px; height:38px; border-radius:50%;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      color:#fff; font-weight:900;
+      box-shadow:0 8px 16px rgba(59,130,246,.18);
+    }
+
+    /* wizard */
+    .wizard-top{
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .stepper{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+    .step{
+      display:flex; align-items:center; gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+      border-radius:999px; padding:7px 10px;
+      color:var(--muted); font-weight:800; font-size:.82rem;
+    }
+    .step .n{
+      width:22px; height:22px; border-radius:50%;
+      display:grid; place-items:center;
+      border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,.04);
+      font-size:.78rem;
+    }
+    .step.active{color:var(--text); background:rgba(59,130,246,.10); border-color:rgba(59,130,246,.18)}
+    .step.done{color:#86efac; border-color:rgba(34,197,94,.20)}
+    .step.done .n{background:rgba(34,197,94,.14); color:#86efac}
+    body.light .step.done{color:#15803d}
+    body.light .step.done .n{color:#15803d}
+    .bar{
+      width:100%; height:8px; border-radius:999px; background:rgba(255,255,255,.06);
+      border:1px solid var(--line); overflow:hidden;
+    }
+    .bar > div{
+      height:100%; width:0%;
+      background:linear-gradient(90deg,var(--primary),var(--primary2));
+      transition:width .25s ease;
+    }
+
+    .wizard-grid{
+      display:grid; gap:12px;
+    }
+    .step-card{
+      border:1px solid var(--line); border-radius:16px; padding:12px;
+      background:rgba(255,255,255,.02);
+    }
+    .step-card h3{margin:0 0 8px; font-size:1rem}
+    .step-card p{margin:0 0 10px; color:var(--muted); font-size:.92rem}
+    .form-grid{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:10px;
+    }
+    .form-grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+    .full{grid-column:1 / -1}
+    .range-row{display:flex; align-items:center; gap:10px}
+    .range-row input[type="range"]{flex:1}
+    .range-value{
+      min-width:56px; text-align:center;
+      border:1px solid var(--line); border-radius:10px; padding:8px 10px;
+      font-weight:800;
+    }
+    .check-grid{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:8px;
+    }
+    .check{
+      border:1px solid var(--line); border-radius:12px; padding:10px;
+      display:flex; align-items:flex-start; gap:8px;
+      background:rgba(255,255,255,.02);
+    }
+    .check input{margin-top:2px}
+
+    .wizard-actions{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap;
+    }
+
+    /* risk report */
+    .report-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .report-card{
+      border:1px solid var(--line);
+      border-radius:16px; padding:12px; background:rgba(255,255,255,.02);
+    }
+    .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+    .kpi{
+      border:1px solid var(--line); border-radius:14px; padding:12px;
+      background:rgba(255,255,255,.02);
+    }
+    .kpi .k{font-size:.8rem; color:var(--muted); font-weight:700}
+    .kpi .v{font-size:1.15rem; font-weight:900; margin-top:2px}
+
+    .score-hero{
+      display:grid; grid-template-columns:140px 1fr; gap:12px; align-items:center;
+    }
+    .score-ring{
+      width:132px; height:132px; border-radius:50%;
+      background:conic-gradient(var(--primary) 0deg, rgba(255,255,255,.08) 0deg);
+      display:grid; place-items:center; position:relative;
+      margin-inline:auto;
+    }
+    .score-ring::after{
+      content:""; position:absolute; inset:12px; border-radius:50%;
+      background:linear-gradient(180deg,var(--card), var(--card-soft));
+      border:1px solid var(--line);
+    }
+    body.light .score-ring::after{background:linear-gradient(180deg,#fff,#f7fbff)}
+    .score-ring .inner{
+      position:relative; z-index:2; text-align:center;
+    }
+    .score-ring .score{
+      font-size:1.55rem; font-weight:900; line-height:1;
+    }
+    .score-ring .max{
+      font-size:.8rem; color:var(--muted); font-weight:700;
+    }
+    .report-list{
+      display:grid; gap:8px;
+    }
+    .report-item{
+      display:flex; justify-content:space-between; gap:8px;
+      border:1px solid var(--line); border-radius:12px; padding:9px 10px;
+      background:rgba(255,255,255,.015);
+      font-size:.9rem;
+    }
+    .report-item span:last-child{font-weight:800}
+    .pill-row{display:flex; gap:8px; flex-wrap:wrap}
+    .tips-list, .alerts-list{
+      display:grid; gap:8px;
+      margin:0; padding:0; list-style:none;
+    }
+    .tips-list li, .alerts-list li{
+      border:1px solid var(--line);
+      border-radius:12px; padding:10px 12px;
+      background:rgba(255,255,255,.02);
+      color:var(--muted);
+    }
+    .alerts-list li{
+      border-color:rgba(239,68,68,.16);
+      background:rgba(239,68,68,.05);
+      color:#fecaca;
+    }
+    body.light .alerts-list li{color:#991b1b}
+
+    /* history */
+    .toolbar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .toolbar .left, .toolbar .right{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .table-wrap{
+      border:1px solid var(--line); border-radius:16px; overflow:auto; background:rgba(255,255,255,.02);
+    }
+    table{width:100%; border-collapse:collapse; min-width:980px}
+    th, td{
+      border-bottom:1px solid var(--line);
+      padding:10px; text-align:left; font-size:.9rem;
+    }
+    th{font-size:.82rem; color:var(--muted); font-weight:800; background:rgba(255,255,255,.02); position:sticky; top:0}
+    tr:hover td{background:rgba(255,255,255,.02)}
+    .badge{
+      display:inline-flex; align-items:center; border-radius:999px;
+      padding:5px 9px; font-size:.78rem; font-weight:800; border:1px solid var(--line);
+    }
+    .b-low{background:rgba(34,197,94,.10); color:#86efac}
+    .b-mid{background:rgba(245,158,11,.10); color:#fcd34d}
+    .b-high{background:rgba(249,115,22,.10); color:#fdba74}
+    .b-vhigh{background:rgba(239,68,68,.10); color:#fca5a5}
+    body.light .b-low{color:#15803d}
+    body.light .b-mid{color:#b45309}
+    body.light .b-high{color:#c2410c}
+    body.light .b-vhigh{color:#b91c1c}
+
+    /* analytics */
+    .chart-card{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:rgba(255,255,255,.02);
+    }
+    .chart-card h4{margin:0 0 8px}
+    canvas{
+      width:100%; height:260px; display:block;
+      border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.015);
+    }
+    .analytics-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:12px}
+    .mini-kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    .goal-box{
+      border:1px solid var(--line); border-radius:16px; padding:12px;
+      background:rgba(255,255,255,.02); display:grid; gap:10px;
+    }
+    .goal-progress{
+      height:10px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.04); overflow:hidden;
+    }
+    .goal-progress > div{
+      height:100%; width:0%;
+      background:linear-gradient(90deg,var(--success), #4ade80);
+    }
+
+    /* education + faq */
+    .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .info-card{
+      border:1px solid var(--line); border-radius:16px; padding:12px; background:rgba(255,255,255,.02);
+    }
+    .info-card h4{margin:0 0 8px}
+    .info-card p{margin:0; color:var(--muted); font-size:.92rem}
+    .info-card ul{margin:8px 0 0 0; padding-left:18px; color:var(--muted)}
+    .faq-list{display:grid; gap:8px}
+    .faq-item{
+      border:1px solid var(--line); border-radius:14px; overflow:hidden;
+      background:rgba(255,255,255,.02);
+    }
+    .faq-q{
+      width:100%; text-align:left;
+      background:none; border:none; color:var(--text);
+      padding:12px; cursor:pointer; font-weight:800;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .faq-a{
+      max-height:0; overflow:hidden; transition:max-height .25s ease;
+      padding:0 12px; color:var(--muted); font-size:.92rem;
+    }
+    .faq-item.open .faq-a{padding-bottom:12px}
+
+    /* clinic */
+    .clinic-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .contact-list{display:grid; gap:8px; margin-top:8px}
+    .contact-item{
+      border:1px solid var(--line); border-radius:12px; padding:10px;
+      background:rgba(255,255,255,.02);
+      display:flex; align-items:flex-start; gap:8px;
+    }
+    .map-box{
+      border:1px solid var(--line); border-radius:14px; padding:12px; background:rgba(255,255,255,.02);
+      display:grid; gap:10px;
+    }
+    .map-placeholder{
+      border:1px solid var(--line); border-radius:12px; min-height:180px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59,130,246,.15), transparent 45%),
+        radial-gradient(circle at 80% 60%, rgba(6,182,212,.15), transparent 45%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      position:relative; overflow:hidden;
+    }
+    .map-placeholder::before, .map-placeholder::after{
+      content:""; position:absolute; width:180%; height:16px;
+      left:-30%; background:rgba(255,255,255,.06); transform:rotate(-10deg); border-radius:999px;
+    }
+    .map-placeholder::before{top:34%}
+    .map-placeholder::after{top:62%}
+    .pin{
+      position:absolute; left:50%; top:48%; transform:translate(-50%,-50%);
+      width:18px; height:18px; border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--primary2));
+      box-shadow:0 0 0 8px rgba(59,130,246,.12),0 0 0 16px rgba(59,130,246,.06);
+    }
+
+    .appt-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+    .appt-list{
+      display:grid; gap:8px; margin-top:8px;
+      max-height:260px; overflow:auto;
+    }
+    .appt-item{
+      border:1px solid var(--line); border-radius:12px; padding:10px;
+      background:rgba(255,255,255,.02);
+      display:grid; gap:4px; font-size:.9rem;
+    }
+
+    /* footer */
+    footer{
+      padding:28px 0 34px;
+      color:var(--muted);
+    }
+    .footer-wrap{
+      border-top:1px solid var(--line);
+      padding-top:14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+
+    /* modal */
+    .modal-backdrop{
+      position:fixed; inset:0; background:rgba(0,0,0,.45);
+      display:none; align-items:center; justify-content:center; z-index:1500;
+      padding:14px;
+    }
+    .modal-backdrop.show{display:flex}
+    .modal{
+      width:min(720px, 100%);
+      border:1px solid var(--line); border-radius:20px;
+      background:linear-gradient(180deg, var(--card), var(--card-soft));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    body.light .modal{background:linear-gradient(180deg,#fff,#f8fbff)}
+    .modal-head{
+      padding:12px 14px; border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .modal-body{padding:14px; display:grid; gap:12px}
+    .tabs{
+      display:flex; gap:6px; flex-wrap:wrap;
+      border:1px solid var(--line); border-radius:12px; padding:4px; background:rgba(255,255,255,.02);
+    }
+    .tabs button{
+      flex:1;
+      border:none; background:transparent; color:var(--muted);
+      padding:10px 12px; border-radius:10px; font-weight:800; cursor:pointer;
+    }
+    .tabs button.active{
+      color:var(--text);
+      background:rgba(59,130,246,.12);
+      border:1px solid rgba(59,130,246,.15);
+    }
+    .auth-form{
+      display:grid; gap:10px;
+      border:1px solid var(--line); border-radius:14px; padding:12px;
+      background:rgba(255,255,255,.02);
+    }
+    .error-text{font-size:.83rem; color:#fca5a5}
+    body.light .error-text{color:#b91c1c}
+
+    /* toast */
+    #toastWrap{
+      position:fixed; left:50%; bottom:16px; transform:translateX(-50%);
+      width:min(94vw, 420px); z-index:1800;
+      display:grid; gap:8px; pointer-events:none;
+    }
+    .toast{
+      pointer-events:auto;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(7,17,38,.9);
+      color:var(--text);
+      box-shadow:var(--shadow);
+      padding:10px 12px;
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    body.light .toast{background:rgba(255,255,255,.98)}
+    .toast .i{
+      width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:900; margin-top:1px
+    }
+    .toast.success .i{background:var(--success)}
+    .toast.warn .i{background:var(--warn)}
+    .toast.error .i{background:var(--danger)}
+    .toast strong{display:block;font-size:.9rem}
+    .toast p{margin:1px 0 0; color:var(--muted); font-size:.86rem}
+
+    /* floating buttons */
+    #backTop{
+      position:fixed; right:14px; bottom:14px; z-index:1200;
+      width:46px; height:46px; border-radius:14px;
+      border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text);
+      display:grid; place-items:center; cursor:pointer; box-shadow:var(--shadow);
+      opacity:0; visibility:hidden; transform:translateY(8px); transition:.2s ease;
+    }
+    #backTop.show{opacity:1; visibility:visible; transform:none}
+    body.light #backTop{background:#fff}
+
+    /* responsive */
+    @media (max-width: 1100px){
+      .hero-grid{grid-template-columns:1fr}
+      .app-shell{grid-template-columns:1fr}
+      .sidebar{position:static}
+      .grid-2, .analytics-grid, .clinic-grid, .report-grid{grid-template-columns:1fr}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .cards3{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:1fr 1fr 1fr}
+    }
+    @media (max-width: 820px){
+      .nav-links{
+        position:fixed; top:calc(var(--nav-h) + 8px); left:12px; right:12px;
+        display:none; flex-direction:column; align-items:stretch; gap:6px;
+        border:1px solid var(--line); border-radius:16px; padding:10px;
+        background:rgba(7,17,38,.92); backdrop-filter:blur(12px);
+        box-shadow:var(--shadow);
+      }
+      body.light .nav-links{background:rgba(255,255,255,.97)}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:12px}
+      .menu-toggle{display:grid}
+      .nav-actions > .btn-primary{display:none}
+      .hero-stats{grid-template-columns:1fr}
+      .quick-grid, .form-grid, .form-grid-3, .check-grid, .appt-grid, .score-hero, .kpi-row{
+        grid-template-columns:1fr !important;
+      }
+      .quick-result{grid-template-columns:1fr}
+      .score-ring{margin:0 auto}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important; transition:none!important; scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-logo">IŞ</div>
+        <div class="brand-text">
+          Işık Odyoloji Merkezi
+          <small>Kulaklık Risk Analizi & Farkındalık Platformu (V5)</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#anasayfa">Anasayfa</a>
+        <a href="#platform">Platform</a>
+        <a href="#egitim">Eğitim</a>
+        <a href="#klinik">Klinik</a>
+        <a href="#sss">SSS</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menü">☰</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Tema">🌙</button>
+        <button class="btn" id="authOpenBtn">👤 Giriş / Kayıt</button>
+        <a class="btn btn-primary" href="#platform">Risk Analizi Başlat</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="container hero" id="anasayfa">
+    <div class="hero-grid">
+      <div class="hero-card hero-left">
+        <span class="pill"><span class="dot"></span> Ön tarama • Farkındalık • Takip • Klinik yönlendirme</span>
+
+        <h1 class="hero-title">
+          Kulaklık kullanım riskini <span class="gradient">hesapla, izle, azalt</span>
+        </h1>
+
+        <p class="hero-sub">
+          Işık Odyoloji Merkezi için hazırlanan bu dijital platform; kullanıcıların kulaklık kullanım alışkanlıklarını
+          puanlayarak risk düzeyi oluşturur, kişiselleştirilmiş öneriler sunar ve geçmiş ölçümleri takip eder.
+          Klinik değerlendirme öncesinde bilinç kazandırmayı hedefler.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#platform">🚀 Değerlendirmeyi Başlat</a>
+          <a class="btn" href="#klinik">📍 Kliniğe Ulaş</a>
+          <button class="btn" id="demoFillBtn">⚡ Demo Veri Doldur</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="micro-card">
+            <div class="label">Risk Skoru</div>
+            <div class="value">0–100</div>
+            <div class="sub">Davranış + maruziyet + semptom</div>
+          </div>
+          <div class="micro-card">
+            <div class="label">Takip Sistemi</div>
+            <div class="value">Geçmiş Ölçümler</div>
+            <div class="sub">Zaman içinde trend grafiği</div>
+          </div>
+          <div class="micro-card">
+            <div class="label">Klinik Uyarı</div>
+            <div class="value">Akıllı Öneriler</div>
+            <div class="sub">Yüksek riskte yönlendirme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card hero-right">
+        <div class="section-head" style="margin:0">
+          <div>
+            <h2 style="margin:0;font-size:1.05rem;">Hızlı Risk Önizleme</h2>
+            <p style="margin:4px 0 0;font-size:.9rem;color:var(--muted)">Tam test öncesi 15 saniyelik hızlı tahmin</p>
+          </div>
+          <span class="tag">Quick Preview</span>
+        </div>
+
+        <div class="quick-risk-box">
+          <div class="quick-grid">
+            <div class="field">
+              <label for="quickHours">Günlük kullanım (saat)</label>
+              <input id="quickHours" type="number" min="0" max="16" step="0.5" value="3">
+            </div>
+            <div class="field">
+              <label for="quickVolume">Tahmini ses seviyesi (%)</label>
+              <input id="quickVolume" type="number" min="0" max="100" step="1" value="65">
+            </div>
+            <div class="field">
+              <label for="quickEnv">Ortam</label>
+              <select id="quickEnv">
+                <option value="quiet">Sessiz</option>
+                <option value="mixed" selected>Karışık</option>
+                <option value="noisy">Gürültülü</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quickDevice">Kulaklık tipi</label>
+              <select id="quickDevice">
+                <option value="inear" selected>Kulak içi</option>
+                <option value="overear">Kulak üstü</option>
+                <option value="headset">Oyuncu kulaklığı</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="quickCalcBtn">Hızlı Hesapla</button>
+            <button class="btn" id="quickResetBtn">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="quick-result">
+          <div class="gauge" id="quickGauge"><span id="quickGaugeText">0</span></div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="risk-badge risk-low" id="quickRiskBadge">Düşük Risk</span>
+              <span class="tag" id="quickDbText">~70 dB tahmini</span>
+            </div>
+            <p class="muted" style="margin:8px 0 6px; font-size:.9rem;" id="quickSummaryText">
+              Günlük kulaklık alışkanlığınız makul görünüyor. Tam değerlendirme ile daha net sonuç alın.
+            </p>
+            <div class="pill-row" id="quickTips">
+              <span class="tag">60/60 kuralı</span>
+              <span class="tag">Düzenli mola</span>
+              <span class="tag">Tam test önerilir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="muted" style="font-size:.82rem;">
+          * Bu hızlı önizleme sadece yaklaşık risk farkındalığı sağlar. Asıl değerlendirme için aşağıdaki tam testi kullanın.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PLATFORM -->
+  <section class="container" id="platform">
+    <div class="section-head">
+      <div>
+        <h2>Risk Analiz Platformu</h2>
+        <p>Kullanıcı hesabı, değerlendirme sihirbazı, geçmiş ölçümler, analitik ve klinik yönlendirme tek panelde.</p>
+      </div>
+      <span class="pill"><span class="dot"></span> V5 Startup-Style App Shell</span>
+    </div>
+
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside class="panel sidebar">
+        <div class="side-title">Platform Modülleri</div>
+        <div class="side-nav" id="sideNav">
+          <button data-tab="tab-assessment" class="active"><span>🧠 Değerlendirme</span><span>→</span></button>
+          <button data-tab="tab-report"><span>📊 Sonuç Raporu</span><span>→</span></button>
+          <button data-tab="tab-history"><span>🗂️ Geçmiş Ölçümler</span><span>→</span></button>
+          <button data-tab="tab-analytics"><span>📈 Analitik</span><span>→</span></button>
+          <button data-tab="tab-education"><span>🎓 Eğitim & Önleme</span><span>→</span></button>
+          <button data-tab="tab-clinic"><span>🏥 Klinik & Randevu</span><span>→</span></button>
+        </div>
+
+        <div class="side-footer">
+          <div class="clinic-mini">
+            <div style="font-weight:800">Işık Odyoloji Merkezi</div>
+            <div class="muted" style="font-size:.86rem; margin-top:4px;">0530 472 8626</div>
+            <div class="muted" style="font-size:.86rem;">Aşağıkoca mah. Mardin Sk. No:2 Bornova</div>
+          </div>
+          <button class="btn" id="sideAuthBtn">👤 Hesap İşlemleri</button>
+          <button class="btn" id="seedDemoDataBtn">🧪 Demo Ölçüm Verisi Ekle</button>
+        </div>
+      </aside>
+
+      <!-- MAIN PANELS -->
+      <div class="main-panels">
+
+        <!-- AUTH STRIP -->
+        <div class="panel tab-panel" style="padding:12px;">
+          <div class="auth-strip">
+            <div class="auth-status">
+              <div class="avatar" id="userAvatar">?</div>
+              <div>
+                <div style="font-weight:800;" id="userWelcome">Misafir kullanıcı</div>
+                <div class="muted" style="font-size:.88rem;" id="userSubline">Sonuçlarınızı kalıcı saklamak için giriş yapın.</div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="openAuthStripBtn">Giriş / Kayıt</button>
+              <button class="btn hidden" id="logoutBtn">Çıkış Yap</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: ASSESSMENT -->
+        <div class="panel tab-panel" id="tab-assessment">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Kulaklık Risk Değerlendirme Sihirbazı</h2>
+              <p style="margin:4px 0 0;" class="muted">
+                Maruziyet + davranış + semptom + koruyucu alışkanlıklar üzerinden risk puanı hesaplanır.
+              </p>
+            </div>
+            <span class="tag">NIOSH esinli maruziyet mantığı + davranış puanlama</span>
+          </div>
+
+          <div class="wizard-top">
+            <div class="stepper" id="stepper">
+              <div class="step active" data-step="1"><span class="n">1</span> Profil</div>
+              <div class="step" data-step="2"><span class="n">2</span> Kullanım</div>
+              <div class="step" data-step="3"><span class="n">3</span> Ortam & Koruma</div>
+              <div class="step" data-step="4"><span class="n">4</span> Semptomlar</div>
+            </div>
+            <div class="pill">Adım <span id="wizardStepText">1</span>/4</div>
+          </div>
+
+          <div class="bar"><div id="wizardProgress"></div></div>
+
+          <form id="assessmentForm" class="wizard-grid" style="margin-top:12px;" novalidate>
+            <!-- STEP 1 -->
+            <div class="step-card" data-step-card="1">
+              <h3>1) Temel Profil Bilgisi</h3>
+              <p>Bu bilgiler farkındalık raporunun dilini iyileştirir. Tıbbi kayıt yerine geçmez.</p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="a_name">Ad Soyad (opsiyonel)</label>
+                  <input id="a_name" name="a_name" type="text" placeholder="Örn: Ahmet Yılmaz">
+                </div>
+
+                <div class="field">
+                  <label for="a_age">Yaş</label>
+                  <input id="a_age" name="a_age" type="number" min="8" max="99" placeholder="Örn: 24">
+                </div>
+
+                <div class="field">
+                  <label for="a_jobNoise">İş/okulda gürültü maruziyeti</label>
+                  <select id="a_jobNoise" name="a_jobNoise">
+                    <option value="none">Yok</option>
+                    <option value="low">Düşük</option>
+                    <option value="moderate">Orta</option>
+                    <option value="high">Yüksek</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_goalScore">Hedef maksimum risk puanı</label>
+                  <select id="a_goalScore" name="a_goalScore">
+                    <option value="25">25 (çok güvenli hedef)</option>
+                    <option value="35" selected>35 (iyi hedef)</option>
+                    <option value="50">50 (orta hedef)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step-card hidden" data-step-card="2">
+              <h3>2) Kulaklık Kullanım Alışkanlığı</h3>
+              <p>Bu adımda günlük kullanım süresi ve ses seviyesine göre tahmini maruziyet hesaplanır.</p>
+
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="a_dailyHours">Günlük kulaklık kullanım süresi (saat)</label>
+                  <div class="range-row">
+                    <input id="a_dailyHours" name="a_dailyHours" type="range" min="0" max="16" step="0.5" value="3">
+                    <div class="range-value"><span id="a_dailyHoursVal">3</span> sa</div>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label for="a_volumePercent">Ortalama ses seviyesi (%)</label>
+                  <div class="range-row">
+                    <input id="a_volumePercent" name="a_volumePercent" type="range" min="0" max="100" step="1" value="65">
+                    <div class="range-value"><span id="a_volumePercentVal">65</span>%</div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="a_deviceType">Kullanılan cihaz/kulaklık tipi</label>
+                  <select id="a_deviceType" name="a_deviceType">
+                    <option value="inear">Kulak içi (in-ear)</option>
+                    <option value="overear">Kulak üstü (over-ear)</option>
+                    <option value="onear">On-ear</option>
+                    <option value="headset">Oyuncu kulaklığı / headset</option>
+                    <option value="tws">TWS / wireless kulaklık</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_useType">Ana kullanım amacı</label>
+                  <select id="a_useType" name="a_useType">
+                    <option value="music">Müzik</option>
+                    <option value="call">Telefon / görüşme</option>
+                    <option value="gaming">Oyun</option>
+                    <option value="study">Ders / çalışma</option>
+                    <option value="mixed" selected>Karışık</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_nightUse">Gece yatarken kulaklık kullanımı</label>
+                  <select id="a_nightUse" name="a_nightUse">
+                    <option value="no" selected>Hayır</option>
+                    <option value="sometimes">Bazen</option>
+                    <option value="often">Sık</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_weeklyLoudEvents">Haftalık yüksek sesli etkinlik (konser, düğün vb.)</label>
+                  <select id="a_weeklyLoudEvents" name="a_weeklyLoudEvents">
+                    <option value="0" selected>Yok</option>
+                    <option value="1">Haftada 1</option>
+                    <option value="2">Haftada 2</option>
+                    <option value="3">Haftada 3+</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step-card hidden" data-step-card="3">
+              <h3>3) Ortam ve Koruyucu Alışkanlıklar</h3>
+              <p>Gürültülü ortam, mola sıklığı ve koruyucu ayarlar risk seviyesini ciddi şekilde etkiler.</p>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="a_environment">Kulaklık genelde hangi ortamda kullanılıyor?</label>
+                  <select id="a_environment" name="a_environment">
+                    <option value="quiet">Sessiz ortam</option>
+                    <option value="mixed" selected>Karışık ortam</option>
+                    <option value="noisy">Gürültülü ortam (sokak/toplu taşıma)</option>
+                    <option value="verynoisy">Çok gürültülü (iş yeri / makine)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_anc">ANC / gürültü engelleme kullanımı</label>
+                  <select id="a_anc" name="a_anc">
+                    <option value="none">Yok</option>
+                    <option value="passive">Pasif izolasyon</option>
+                    <option value="anc_sometimes">ANC bazen</option>
+                    <option value="anc_often" selected>ANC sık</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_breakFreq">Mola verme sıklığı (dakika)</label>
+                  <select id="a_breakFreq" name="a_breakFreq">
+                    <option value="999">Neredeyse hiç mola yok</option>
+                    <option value="90">90 dakikada bir</option>
+                    <option value="60" selected>60 dakikada bir</option>
+                    <option value="45">45 dakikada bir</option>
+                    <option value="30">30 dakikada bir</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_breakDuration">Mola süresi</label>
+                  <select id="a_breakDuration" name="a_breakDuration">
+                    <option value="0">Mola yok</option>
+                    <option value="2">~2 dk</option>
+                    <option value="5" selected>~5 dk</option>
+                    <option value="10">~10 dk+</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_volumeLimit">Telefon ses sınırı / güvenli dinleme uyarısı açık mı?</label>
+                  <select id="a_volumeLimit" name="a_volumeLimit">
+                    <option value="yes">Evet</option>
+                    <option value="no" selected>Hayır</option>
+                    <option value="dontknow">Bilmiyorum</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_oneEarUse">Tek kulaklıkla kullanım alışkanlığı</label>
+                  <select id="a_oneEarUse" name="a_oneEarUse">
+                    <option value="never" selected>Yok</option>
+                    <option value="sometimes">Bazen</option>
+                    <option value="often">Sık</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step-card hidden" data-step-card="4">
+              <h3>4) Semptomlar ve Öykü</h3>
+              <p>Belirtiler varsa sistem, risk sonucunu daha ihtiyatlı yorumlar ve klinik başvuru önerisini güçlendirir.</p>
+
+              <div class="check-grid">
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="tinnitus">
+                  <span><strong>Kulak çınlaması (tinnitus)</strong><br><span class="muted">Özellikle sessizlikte fark edilen çınlama</span></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="muffled">
+                  <span><strong>Sesler boğuk geliyor</strong><br><span class="muted">Geçici donukluk / tıkanıklık hissi</span></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="earpain">
+                  <span><strong>Kulakta ağrı / hassasiyet</strong><br><span class="muted">Uzun kullanım sonrası artış</span></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="repeat">
+                  <span><strong>Konuşmaları tekrar ettirme ihtiyacı</strong><br><span class="muted">“Bir daha söyler misin?” durumu</span></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="loudness">
+                  <span><strong>Sesi sürekli artırma eğilimi</strong><br><span class="muted">Yetersiz geliyor hissi</span></span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" name="symptom" value="dizziness">
+                  <span><strong>Baş dönmesi / dengesizlik (ara sıra)</strong><br><span class="muted">Kulak kaynaklı olabilir</span></span>
+                </label>
+              </div>
+
+              <div class="form-grid" style="margin-top:10px;">
+                <div class="field">
+                  <label for="a_prevDiagnosis">Daha önce işitme kaybı / kulak problemi tanısı var mı?</label>
+                  <select id="a_prevDiagnosis" name="a_prevDiagnosis">
+                    <option value="no" selected>Hayır</option>
+                    <option value="maybe">Şüphe / net değil</option>
+                    <option value="yes">Evet</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="a_recentInfection">Son dönemde kulak enfeksiyonu / tıkanıklık yaşadınız mı?</label>
+                  <select id="a_recentInfection" name="a_recentInfection">
+                    <option value="no" selected>Hayır</option>
+                    <option value="recent">Evet (yakın zamanda)</option>
+                    <option value="frequent">Sık tekrar ediyor</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="a_note">Not (opsiyonel)</label>
+                  <textarea id="a_note" name="a_note" rows="3" placeholder="Kullanıcı özel notu / gözlem / şikayet özeti"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="prevStepBtn">← Önceki Adım</button>
+                <button type="button" class="btn" id="nextStepBtn">Sonraki Adım →</button>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="resetAssessmentBtn">Formu Temizle</button>
+                <button type="submit" class="btn btn-primary" id="submitAssessmentBtn">✅ Riski Hesapla & Kaydet</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB: REPORT -->
+        <div class="panel tab-panel hidden" id="tab-report">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Sonuç Raporu</h2>
+              <p class="muted" style="margin:4px 0 0;">En son değerlendirme sonucu burada görünür.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn" id="savePdfLikeBtn">🖨️ Yazdır / PDF</button>
+              <button class="btn" id="copySummaryBtn">📋 Özet Kopyala</button>
+            </div>
+          </div>
+
+          <div id="emptyReportBox" class="report-card">
+            <h3 style="margin:0 0 6px;">Henüz sonuç yok</h3>
+            <p class="muted" style="margin:0;">
+              Önce “Değerlendirme” sekmesinden testi tamamlayın. Risk puanı, tahmini dB, güvenli dinleme süresi ve kişisel öneriler burada oluşacak.
+            </p>
+          </div>
+
+          <div id="reportContent" class="hidden">
+            <div class="report-grid">
+              <div class="report-card">
+                <div class="score-hero">
+                  <div class="score-ring" id="reportScoreRing">
+                    <div class="inner">
+                      <div class="score" id="reportScoreText">0</div>
+                      <div class="max">/100</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                      <span class="risk-badge risk-low" id="reportRiskBadge">Düşük Risk</span>
+                      <span class="tag" id="reportRiskCategoryTag">Kategori: Düşük</span>
+                    </div>
+                    <p class="muted" id="reportSummaryText" style="margin:8px 0 0;">
+                      Özet rapor burada görünecek.
+                    </p>
+
+                    <div class="pill-row" style="margin-top:10px;" id="reportBadges"></div>
+                  </div>
+                </div>
+
+                <div class="kpi-row" style="margin-top:12px;">
+                  <div class="kpi">
+                    <div class="k">Tahmini dB</div>
+                    <div class="v" id="kpiDb">-</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k">Günlük Kullanım</div>
+                    <div class="v" id="kpiHours">-</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k">Güvenli Süre</div>
+                    <div class="v" id="kpiSafeHours">-</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k">Maruziyet Dozu</div>
+                    <div class="v" id="kpiDose">-</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="report-card">
+                <h4 style="margin:0 0 8px;">Bileşen Bazlı Puan Etkisi</h4>
+                <div class="report-list" id="componentBreakdown">
+                  <!-- JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="report-grid" style="margin-top:12px;">
+              <div class="report-card">
+                <h4 style="margin:0 0 8px;">Kişisel Öneri Planı</h4>
+                <ul class="tips-list" id="tipsList"></ul>
+              </div>
+
+              <div class="report-card">
+                <h4 style="margin:0 0 8px;">Klinik Uyarılar / Takip Notları</h4>
+                <ul class="alerts-list" id="alertsList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: HISTORY -->
+        <div class="panel tab-panel hidden" id="tab-history">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Geçmiş Ölçümler</h2>
+              <p class="muted" style="margin:4px 0 0;">Kullanıcıya ait geçmiş değerlendirmeler, filtreleme ve dışa aktarma.</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="left">
+              <div class="field" style="min-width:180px;">
+                <label for="historyCategoryFilter">Kategori filtresi</label>
+                <select id="historyCategoryFilter">
+                  <option value="all">Tümü</option>
+                  <option value="low">Düşük</option>
+                  <option value="medium">Orta</option>
+                  <option value="high">Yüksek</option>
+                  <option value="veryhigh">Çok Yüksek</option>
+                </select>
+              </div>
+
+              <div class="field" style="min-width:180px;">
+                <label for="historySort">Sıralama</label>
+                <select id="historySort">
+                  <option value="newest">Yeniden eskiye</option>
+                  <option value="oldest">Eskiden yeniye</option>
+                  <option value="scoredesc">Skor (yüksekten düşüğe)</option>
+                  <option value="scoreasc">Skor (düşükten yükseğe)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="right">
+              <button class="btn" id="exportCsvBtn">⬇️ CSV İndir</button>
+              <button class="btn" id="exportJsonBtn">⬇️ JSON İndir</button>
+              <button class="btn btn-danger" id="clearHistoryBtn">🗑️ Geçmişi Temizle</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tarih</th>
+                  <th>Skor</th>
+                  <th>Kategori</th>
+                  <th>Tahmini dB</th>
+                  <th>Günlük Saat</th>
+                  <th>Güvenli Süre</th>
+                  <th>Maruziyet Dozu</th>
+                  <th>Semptom Sayısı</th>
+                  <th>Kısa Not</th>
+                  <th>İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <tr><td colspan="10" class="muted">Henüz kayıt bulunmuyor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: ANALYTICS -->
+        <div class="panel tab-panel hidden" id="tab-analytics">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Analitik Panel</h2>
+              <p class="muted" style="margin:4px 0 0;">Skor trendi, kategori dağılımı, hedef takibi ve davranış iyileşme görünümü.</p>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="chart-card">
+              <h4>Skor Trendi (Zaman İçinde)</h4>
+              <canvas id="trendCanvas" width="900" height="300" aria-label="Skor trend grafiği"></canvas>
+              <div class="muted" style="font-size:.84rem; margin-top:8px;">
+                Not: İlk kayıt sonrası düzenli tekrar testleri, gerçek eğilimi daha sağlıklı gösterir.
+              </div>
+            </div>
+
+            <div style="display:grid; gap:12px;">
+              <div class="chart-card">
+                <h4>Kategori Dağılımı</h4>
+                <canvas id="distCanvas" width="500" height="300" aria-label="Kategori dağılım grafiği"></canvas>
+              </div>
+
+              <div class="goal-box">
+                <div>
+                  <div style="font-weight:800;">Risk Azaltma Hedefi</div>
+                  <div class="muted" style="font-size:.9rem;">Kullanıcının hedeflediği maksimum risk puanına göre ilerleme</div>
+                </div>
+
+                <div style="display:grid; gap:6px;">
+                  <div style="display:flex; justify-content:space-between; gap:8px;">
+                    <span class="muted">Hedef</span>
+                    <strong id="goalTargetText">35</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; gap:8px;">
+                    <span class="muted">Son skor</span>
+                    <strong id="goalCurrentText">-</strong>
+                  </div>
+                  <div class="goal-progress"><div id="goalBar"></div></div>
+                  <div class="muted" id="goalStatusText" style="font-size:.86rem;">Henüz veri yok.</div>
+                </div>
+
+                <div class="field">
+                  <label for="goalReminderToggle">Haftalık tekrar test hatırlatıcısı (local)</label>
+                  <select id="goalReminderToggle">
+                    <option value="off">Kapalı</option>
+                    <option value="on">Açık</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-kpis" style="margin-top:12px;" id="analyticsKpis">
+            <div class="kpi"><div class="k">Toplam Ölçüm</div><div class="v" id="ak_total">0</div></div>
+            <div class="kpi"><div class="k">Ortalama Skor</div><div class="v" id="ak_avg">0</div></div>
+            <div class="kpi"><div class="k">En Son Kategori</div><div class="v" id="ak_lastCat">-</div></div>
+            <div class="kpi"><div class="k">Son Ölçüm Değişim</div><div class="v" id="ak_delta">-</div></div>
+          </div>
+        </div>
+
+        <!-- TAB: EDUCATION -->
+        <div class="panel tab-panel hidden" id="tab-education">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Eğitim & Önleme İçerikleri</h2>
+              <p class="muted" style="margin:4px 0 0;">Risk puanını düşürmek için uygulanabilir, pratik ve klinik farkındalık odaklı içerikler.</p>
+            </div>
+          </div>
+
+          <div class="cards3">
+            <div class="info-card">
+              <h4>60/60 Kuralı</h4>
+              <p>Kulaklık kullanımında başlangıç güvenlik yaklaşımı olarak sesi maksimumun %60’ı civarında tutup, tek seferde 60 dakikayı aşmamaya çalışın.</p>
+              <ul>
+                <li>Uzun kullanım varsa mola zorunlu</li>
+                <li>Gürültülü ortamda ses artırmak yerine izolasyon tercih edin</li>
+                <li>Sürekli yüksek ses yerine konforlu seviye bulun</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4>Maruziyet Mantığı (Basit)</h4>
+              <p>Ses seviyesi yükseldikçe güvenli dinleme süresi hızla azalır. Bu nedenle “biraz daha ses” küçük görünse de risk etkisi katlanabilir.</p>
+              <ul>
+                <li>85 dB civarı uzun süreli maruziyet sınır kabul edilir</li>
+                <li>Ses + süre birlikte değerlendirilir</li>
+                <li>Semptom varsa skor aynı kalsa da klinik önemi artar</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4>Ne Zaman Kliniğe Başvurmalı?</h4>
+              <p>Aşağıdaki durumlarda sadece dijital skorla yetinmeyip odyolojik değerlendirme planlanmalıdır.</p>
+              <ul>
+                <li>Sürekli veya artan çınlama</li>
+                <li>Konuşmaları anlamada zorlanma</li>
+                <li>Tek taraflı işitme farkı hissi</li>
+                <li>Kulakta dolgunluk / basınç / ağrı</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:16px; margin-bottom:8px;">
+            <div>
+              <h2 style="font-size:1.02rem; margin:0;">Sık Sorulan Sorular (Platform İçi)</h2>
+              <p class="muted" style="margin:4px 0 0;">Kullanıcıların platformu ve risk yorumunu anlamasını kolaylaştırır.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q"><span>Bu puan tıbbi tanı mıdır?</span><span>+</span></button>
+              <div class="faq-a">Hayır. Bu sistem farkındalık ve ön değerlendirme amaçlıdır. Tanı için odyolojik test ve uzman değerlendirmesi gerekir.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q"><span>Risk puanım düşük çıktı, yine de test olmalı mıyım?</span><span>+</span></button>
+              <div class="faq-a">Semptom varsa evet. Özellikle çınlama, konuşmayı anlama zorluğu veya kulakta dolgunluk hissi varsa klinik değerlendirme önerilir.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q"><span>Skor neden değişiyor?</span><span>+</span></button>
+              <div class="faq-a">Günlük süre, ses seviyesi, ortam gürültüsü, mola alışkanlığı ve semptomlar puanı doğrudan etkiler. Bu yüzden davranış değişikliğiyle skor düşebilir.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q"><span>Geçmiş ölçümler nerede tutuluyor?</span><span>+</span></button>
+              <div class="faq-a">Bu demo sürümde veriler cihazın tarayıcısında (localStorage) saklanır. Sunucuya gönderilmez. Canlı sürümde backend + güvenli veri altyapısı kurulabilir.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: CLINIC -->
+        <div class="panel tab-panel hidden" id="tab-clinic">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <h2 style="font-size:1.15rem; margin:0;">Klinik & Randevu Talep</h2>
+              <p class="muted" style="margin:4px 0 0;">Yüksek risk ve semptom durumunda hızlı iletişim / değerlendirme yönlendirmesi.</p>
+            </div>
+          </div>
+
+          <div class="clinic-grid">
+            <div style="display:grid; gap:12px;">
+              <div class="panel" style="padding:12px;">
+                <h3 style="margin:0 0 8px;">Işık Odyoloji Merkezi</h3>
+                <p class="muted" style="margin:0 0 8px; font-size:.92rem;">
+                  Kulaklık kullanım alışkanlığı, işitme farkındalığı ve odyolojik değerlendirme için iletişime geçebilirsiniz.
+                </p>
+
+                <div class="contact-list">
+                  <div class="contact-item"><span>📞</span><div><strong>Telefon:</strong> <a href="tel:+905304728626">0530 472 8626</a></div></div>
+                  <div class="contact-item"><span>📍</span><div><strong>Adres:</strong> Aşağıkoca mahallesi Mardin sokak no:2 Bornova</div></div>
+                  <div class="contact-item"><span>💬</span><div><strong>WhatsApp:</strong> <a href="https://wa.me/905304728626" target="_blank" rel="noopener">Mesaj Gönder</a></div></div>
+                  <div class="contact-item"><span>🕒</span><div><strong>Not:</strong> Randevu saatleri için telefonla teyit ediniz.</div></div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+                  <a class="btn btn-primary" href="tel:+905304728626">📞 Hemen Ara</a>
+                  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/905304728626?text=Merhaba%20I%C5%9F%C4%B1k%20Odyoloji%20Merkezi,%20kulakl%C4%B1k%20risk%20analizi%20sonucum%20i%C3%A7in%20bilgi%20almak%20istiyorum.">💬 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="map-box">
+                <h4 style="margin:0;">Konum Görünümü (Placeholder)</h4>
+                <div class="map-placeholder">
+                  <div class="pin"></div>
+                </div>
+                <div class="muted" style="font-size:.88rem;">
+                  * Canlı sürümde Google Maps embed / Yandex Maps embed eklenebilir.
+                </div>
+                <a class="btn" target="_blank" rel="noopener"
+                   href="https://www.google.com/maps/search/?api=1&query=Aşağıkoca+mahallesi+Mardin+sokak+no:2+Bornova">
+                  🗺️ Haritada Aç
+                </a>
+              </div>
+            </div>
+
+            <div class="panel" style="padding:12px;">
+              <h3 style="margin:0 0 8px;">Randevu / Bilgi Talep Formu</h3>
+              <p class="muted" style="margin:0 0 10px; font-size:.92rem;">
+                Bu demo sürümde form kayıtları cihaz içinde tutulur. Canlı sürümde WhatsApp, e-mail veya CRM entegrasyonu eklenebilir.
+              </p>
+
+              <form id="apptForm" novalidate>
+                <div class="appt-grid">
+                  <div class="field">
+                    <label for="apptName">Ad Soyad</label>
+                    <input id="apptName" required type="text" placeholder="Ad Soyad">
+                  </div>
+                  <div class="field">
+                    <label for="apptPhone">Telefon</label>
+                    <input id="apptPhone" required type="tel" placeholder="05xx xxx xx xx">
+                  </div>
+                  <div class="field">
+                    <label for="apptDate">Tercih edilen tarih</label>
+                    <input id="apptDate" type="date">
+                  </div>
+                  <div class="field">
+                    <label for="apptTime">Tercih edilen saat aralığı</label>
+                    <select id="apptTime">
+                      <option value="">Seçiniz</option>
+                      <option>09:00 - 12:00</option>
+                      <option>12:00 - 15:00</option>
+                      <option>15:00 - 18:00</option>
+                      <option>18:00 sonrası (uygunsa)</option>
+                    </select>
+                  </div>
+                  <div class="field full">
+                    <label for="apptReason">Başvuru nedeni</label>
+                    <textarea id="apptReason" rows="3" placeholder="Örn: Kulak çınlaması, kulaklık kullanım sonrası hassasiyet, risk puanı yüksek çıktı..."></textarea>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                  <button class="btn btn-primary" type="submit">📨 Talep Kaydet</button>
+                  <button class="btn" type="button" id="apptFormResetBtn">Temizle</button>
+                </div>
+              </form>
+
+              <div class="section-head" style="margin-top:14px; margin-bottom:8px;">
+                <div>
+                  <h2 style="font-size:1rem; margin:0;">Kaydedilmiş Talepler (Local)</h2>
+                  <p class="muted" style="margin:4px 0 0; font-size:.86rem;">Demo amaçlı yerel liste</p>
+                </div>
+                <button class="btn btn-danger" id="clearApptsBtn">Temizle</button>
+              </div>
+
+              <div class="appt-list" id="apptList">
+                <div class="muted">Henüz talep kaydı yok.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /main-panels -->
+    </div><!-- /app-shell -->
+  </section>
+
+  <!-- SSS DIŞ BLOK -->
+  <section class="container" id="sss">
+    <div class="panel tab-panel">
+      <div class="section-head">
+        <div>
+          <h2 style="font-size:1.15rem; margin:0;">Platform Hakkında SSS (Kurumsal)</h2>
+          <p class="muted" style="margin:4px 0 0;">
+            Işık Odyoloji Merkezi’nin dijital farkındalık aracı için işlev ve kullanım mantığı.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards3">
+        <div class="info-card">
+          <h4>Bu sistem ne işe yarar?</h4>
+          <p>Kulaklık kullanım alışkanlıklarını puanlayarak risk farkındalığı oluşturur, kullanıcıyı bilinçlendirir ve gerektiğinde kliniğe yönlendirir.</p>
+        </div>
+        <div class="info-card">
+          <h4>Neden kullanıcı hesabı var?</h4>
+          <p>Geçmiş ölçümleri saklamak, risk trendini görmek, hedef belirlemek ve davranış değişimini takip etmek için.</p>
+        </div>
+        <div class="info-card">
+          <h4>Canlı sürümde neler eklenebilir?</h4>
+          <p>Admin paneli, çok kullanıcılı yönetim, gerçek veritabanı, rapor PDF, SMS/WhatsApp otomasyonu, klinik dashboard ve CRM entegrasyonu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div class="footer-wrap">
+      <div>
+        <strong style="color:var(--text)">Işık Odyoloji Merkezi</strong> — Kulaklık Risk Analizi V5 Demo Platformu
+      </div>
+      <div class="muted">Adres: Aşağıkoca mahallesi Mardin sokak no:2 Bornova • Tel: 0530 472 8626</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING -->
+  <button id="backTop" aria-label="Yukarı çık">↑</button>
+  <div id="toastWrap" aria-live="polite"></div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <strong>Işık Odyoloji Merkezi • Hesap İşlemleri</strong>
+          <div class="muted" style="font-size:.86rem;">Demo auth (localStorage) — Canlı sürümde gerçek backend gerekir.</div>
+        </div>
+        <button class="icon-btn" id="closeAuthModalBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tabs" id="authTabs">
+          <button type="button" class="active" data-auth-tab="login">Giriş Yap</button>
+          <button type="button" data-auth-tab="register">Kayıt Ol</button>
+        </div>
+
+        <div id="authLoginPanel">
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">E-posta</label>
+              <input id="loginEmail" type="email" placeholder="ornek@mail.com" required>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Şifre</label>
+              <input id="loginPassword" type="password" placeholder="Şifre" required>
+            </div>
+            <div class="error-text hidden" id="loginErrorText"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" type="submit">Giriş Yap</button>
+              <button class="btn" type="button" id="loginDemoBtn">Demo Kullanıcı Oluştur/Gir</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="authRegisterPanel" class="hidden">
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="regName">Ad Soyad</label>
+                <input id="regName" type="text" placeholder="Ad Soyad" required>
+              </div>
+              <div class="field">
+                <label for="regPhone">Telefon (opsiyonel)</label>
+                <input id="regPhone" type="tel" placeholder="05xx xxx xx xx">
+              </div>
+              <div class="field">
+                <label for="regEmail">E-posta</label>
+                <input id="regEmail" type="email" placeholder="ornek@mail.com" required>
+              </div>
+              <div class="field">
+                <label for="regPassword">Şifre</label>
+                <input id="regPassword" type="password" placeholder="En az 6 karakter" required>
+              </div>
+            </div>
+            <div class="error-text hidden" id="registerErrorText"></div>
+            <button class="btn btn-primary" type="submit">Kayıt Ol</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /******************************************************************
+     * IŞIK ODYOLOJİ MERKEZİ V5 - STARTUP STYLE SINGLE FILE APP
+     * Frontend-only demo: localStorage auth + risk engine + history + analytics
+     ******************************************************************/
+
+    // ==============================
+    // Helpers
+    // ==============================
+    const $ = (sel, p = document) => p.querySelector(sel);
+    const $$ = (sel, p = document) => Array.from(p.querySelectorAll(sel));
+
+    const STORAGE_KEYS = {
+      users: "IOM_V5_USERS",
+      session: "IOM_V5_SESSION",
+      assessments: "IOM_V5_ASSESSMENTS",
+      settings: "IOM_V5_SETTINGS",
+      appts: "IOM_V5_APPOINTMENTS",
+      guestAssessments: "IOM_V5_GUEST_ASSESSMENTS"
+    };
+
+    const safeParse = (str, fallback) => {
+      try { return JSON.parse(str ?? ""); } catch { return fallback; }
+    };
+    const loadLS = (key, fallback) => safeParse(localStorage.getItem(key), fallback);
+    const saveLS = (key, val) => localStorage.setItem(key, JSON.stringify(val));
+
+    const formatDateTR = (iso) => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "-";
+      return d.toLocaleString("tr-TR", {
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit"
+      });
+    };
+
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    const uid = (prefix = "id") =>
+      `${prefix}_${Math.random().toString(36).slice(2, 8)}_${Date.now().toString(36)}`;
+
+    const hashSimple = (txt) => {
+      // demo amaçlı; gerçek güvenlik için asla kullanılmaz
+      let h = 0;
+      for (let i = 0; i < txt.length; i++) h = ((h << 5) - h + txt.charCodeAt(i)) | 0;
+      return "h" + Math.abs(h);
+    };
+
+    function downloadTextFile(filename, content, mime = "text/plain;charset=utf-8") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 600);
+    }
+
+    // ==============================
+    // App State
+    // ==============================
+    const state = {
+      users: loadLS(STORAGE_KEYS.users, []),
+      session: loadLS(STORAGE_KEYS.session, null), // { userId }
+      assessments: loadLS(STORAGE_KEYS.assessments, []), // all users' local demo records
+      guestAssessments: loadLS(STORAGE_KEYS.guestAssessments, []),
+      settings: loadLS(STORAGE_KEYS.settings, {
+        theme: "dark",
+        reminderOn: false
+      }),
+      appointments: loadLS(STORAGE_KEYS.appts, []),
+      currentWizardStep: 1,
+      latestResult: null
+    };
+
+    // ==============================
+    // Toast
+    // ==============================
+    function toast(type = "success", title = "Bilgi", message = "") {
+      const wrap = $("#toastWrap");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.innerHTML = `
+        <div class="i">${type === "success" ? "✓" : type === "warn" ? "!" : "✕"}</div>
+        <div>
+          <strong>${title}</strong>
+          <p>${message}</p>
+        </div>
+      `;
+      wrap.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        el.style.transition = ".2s ease";
+        setTimeout(() => el.remove(), 240);
+      }, 2600);
+    }
+
+    // ==============================
+    // Theme
+    // ==============================
+    function applyTheme() {
+      const isLight = state.settings.theme === "light";
+      document.body.classList.toggle("light", isLight);
+      $("#themeToggle").textContent = isLight ? "☀️" : "🌙";
+      localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
+    }
+    $("#themeToggle").addEventListener("click", () => {
+      state.settings.theme = state.settings.theme === "light" ? "dark" : "light";
+      applyTheme();
+      drawAnalytics();
+    });
+    applyTheme();
+
+    // ==============================
+    // Nav / mobile menu / progress / backTop
+    // ==============================
+    $("#menuToggle").addEventListener("click", () => {
+      $("#navLinks").classList.toggle("open");
+      $("#menuToggle").textContent = $("#navLinks").classList.contains("open") ? "✕" : "☰";
+    });
+    $$("#navLinks a").forEach(a => a.addEventListener("click", () => {
+      $("#navLinks").classList.remove("open");
+      $("#menuToggle").textContent = "☰";
+    }));
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      const p = h > 0 ? (scrollY / h) * 100 : 0;
+      $("#scrollProgress").style.width = `${p}%`;
+
+      $("#backTop").classList.toggle("show", scrollY > 420);
+    }, { passive: true });
+    $("#backTop").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+    // ==============================
+    // Tabs (main app sidebar)
+    // ==============================
+    function switchMainTab(tabId) {
+      $$("#sideNav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      $$(".tab-panel").forEach(panel => {
+        // auth strip should stay visible, only content tabs switch
+        if (panel.id && panel.id.startsWith("tab-")) {
+          panel.classList.toggle("hidden", panel.id !== tabId);
+        }
+      });
+      if (tabId === "tab-history") renderHistoryTable();
+      if (tabId === "tab-analytics") drawAnalytics();
+      if (tabId === "tab-clinic") renderAppointments();
+    }
+    $$("#sideNav button").forEach(btn => btn.addEventListener("click", () => switchMainTab(btn.dataset.tab)));
+
+    // ==============================
+    // Auth Modal
+    // ==============================
+    const authModal = $("#authModal");
+    function openAuthModal() { authModal.classList.add("show"); }
+    function closeAuthModal() { authModal.classList.remove("show"); }
+
+    ["#authOpenBtn", "#sideAuthBtn", "#openAuthStripBtn"].forEach(sel => {
+      const el = $(sel);
+      if (el) el.addEventListener("click", openAuthModal);
+    });
+
+    $("#closeAuthModalBtn").addEventListener("click", closeAuthModal);
+    authModal.addEventListener("click", (e) => { if (e.target === authModal) closeAuthModal(); });
+
+    // auth tabs
+    $$("#authTabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$("#authTabs button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.authTab;
+        $("#authLoginPanel").classList.toggle("hidden", tab !== "login");
+        $("#authRegisterPanel").classList.toggle("hidden", tab !== "register");
+      });
+    });
+
+    function getCurrentUser() {
+      if (!state.session?.userId) return null;
+      return state.users.find(u => u.id === state.session.userId) || null;
+    }
+
+    function saveAll() {
+      saveLS(STORAGE_KEYS.users, state.users);
+      saveLS(STORAGE_KEYS.session, state.session);
+      saveLS(STORAGE_KEYS.assessments, state.assessments);
+      saveLS(STORAGE_KEYS.guestAssessments, state.guestAssessments);
+      saveLS(STORAGE_KEYS.settings, state.settings);
+      saveLS(STORAGE_KEYS.appts, state.appointments);
+    }
+
+    function mergeGuestAssessmentsToUser(userId) {
+      if (!state.guestAssessments.length) return 0;
+      let moved = 0;
+      state.guestAssessments.forEach(rec => {
+        state.assessments.push({ ...rec, id: uid("asm"), userId });
+        moved++;
+      });
+      state.guestAssessments = [];
+      saveAll();
+      return moved;
+    }
+
+    function refreshAuthUI() {
+      const user = getCurrentUser();
+      if (user) {
+        $("#userAvatar").textContent = (user.name?.[0] || user.email?.[0] || "U").toUpperCase();
+        $("#userWelcome").textContent = `Hoş geldiniz, ${user.name || "Kullanıcı"}`;
+        $("#userSubline").textContent = `${user.email}${user.phone ? " • " + user.phone : ""}`;
+        $("#logoutBtn").classList.remove("hidden");
+        $("#openAuthStripBtn").classList.add("hidden");
+        $("#authOpenBtn").textContent = "👤 Hesabım";
+      } else {
+        $("#userAvatar").textContent = "?";
+        $("#userWelcome").textContent = "Misafir kullanıcı";
+        $("#userSubline").textContent = "Sonuçlarınızı kalıcı saklamak için giriş yapın.";
+        $("#logoutBtn").classList.add("hidden");
+        $("#openAuthStripBtn").classList.remove("hidden");
+        $("#authOpenBtn").textContent = "👤 Giriş / Kayıt";
+      }
+      renderHistoryTable();
+      drawAnalytics();
+    }
+
+    $("#logoutBtn").addEventListener("click", () => {
+      state.session = null;
+      saveAll();
+      refreshAuthUI();
+      toast("success", "Çıkış yapıldı", "Misafir moduna geçildi.");
+    });
+
+    $("#registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = $("#registerErrorText");
+      err.classList.add("hidden");
+      err.textContent = "";
+
+      const name = $("#regName").value.trim();
+      const phone = $("#regPhone").value.trim();
+      const email = $("#regEmail").value.trim().toLowerCase();
+      const password = $("#regPassword").value;
+
+      if (!name || !email || !password) {
+        err.textContent = "Lütfen zorunlu alanları doldurun.";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = "Geçerli bir e-posta girin.";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (password.length < 6) {
+        err.textContent = "Şifre en az 6 karakter olmalı.";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (state.users.some(u => u.email === email)) {
+        err.textContent = "Bu e-posta ile kayıtlı kullanıcı zaten var.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      const newUser = {
+        id: uid("usr"),
+        name, phone, email,
+        passwordHash: hashSimple(password),
+        createdAt: new Date().toISOString()
+      };
+      state.users.push(newUser);
+      state.session = { userId: newUser.id };
+
+      const moved = mergeGuestAssessmentsToUser(newUser.id);
+      saveAll();
+      refreshAuthUI();
+      closeAuthModal();
+
+      $("#registerForm").reset();
+      toast("success", "Kayıt başarılı", moved ? `${moved} misafir kaydı hesabınıza taşındı.` : "Hesabınız oluşturuldu.");
+    });
+
+    $("#loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = $("#loginErrorText");
+      err.classList.add("hidden");
+      err.textContent = "";
+
+      const email = $("#loginEmail").value.trim().toLowerCase();
+      const password = $("#loginPassword").value;
+
+      const user = state.users.find(u => u.email === email);
+      if (!user || user.passwordHash !== hashSimple(password)) {
+        err.textContent = "E-posta veya şifre hatalı.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      state.session = { userId: user.id };
+      const moved = mergeGuestAssessmentsToUser(user.id);
+      saveAll();
+      refreshAuthUI();
+      closeAuthModal();
+      toast("success", "Giriş başarılı", moved ? `${moved} misafir kaydı hesabınıza taşındı.` : "Hesabınıza giriş yapıldı.");
+    });
+
+    $("#loginDemoBtn").addEventListener("click", () => {
+      const demoEmail = "demo@isikodyoloji.local";
+      let user = state.users.find(u => u.email === demoEmail);
+      if (!user) {
+        user = {
+          id: uid("usr"),
+          name: "Demo Kullanıcı",
+          phone: "0530 000 0000",
+          email: demoEmail,
+          passwordHash: hashSimple("123456"),
+          createdAt: new Date().toISOString()
+        };
+        state.users.push(user);
+      }
+      state.session = { userId: user.id };
+      const moved = mergeGuestAssessmentsToUser(user.id);
+      saveAll();
+      refreshAuthUI();
+      closeAuthModal();
+      toast("success", "Demo kullanıcı aktif", moved ? `${moved} misafir kaydı aktarıldı.` : "Demo giriş yapıldı.");
+    });
+
+    // ==============================
+    // Quick Preview Risk
+    // ==============================
+    function estimateDbFromVolume(volumePercent, deviceType = "inear") {
+      // Basit heuristik: kulaklık tipine göre ses seviyesi tahmini dB map
+      // Bu tıbbi ölçüm değildir; kullanıcı farkındalığı için yaklaşık modeldir.
+      const v = clamp(Number(volumePercent) || 0, 0, 100);
+      let baseMin = 55, baseMax = 102;
+
+      switch (deviceType) {
+        case "overear": baseMin = 50; baseMax = 100; break;
+        case "onear": baseMin = 52; baseMax = 101; break;
+        case "headset": baseMin = 54; baseMax = 104; break;
+        case "tws": baseMin = 56; baseMax = 103; break;
+        case "inear":
+        default: baseMin = 56; baseMax = 105;
+      }
+      // lineer + hafif eğrisel artış
+      const normalized = v / 100;
+      const curved = Math.pow(normalized, 1.18);
+      return Math.round(baseMin + (baseMax - baseMin) * curved);
+    }
+
+    function safeExposureHoursNIOSH(db) {
+      // NIOSH benzeri yaklaşım: 85 dB = 8 saat, her +3 dB'de süre yarıya iner
+      // not: çok düşük db için aşırı uzamayı makul sınırla kısıyoruz
+      const hours = 8 * Math.pow(2, (85 - db) / 3);
+      return clamp(hours, 0.05, 24);
+    }
+
+    function quickRiskCalc() {
+      const hours = clamp(parseFloat($("#quickHours").value || "0"), 0, 16);
+      const volume = clamp(parseInt($("#quickVolume").value || "0", 10), 0, 100);
+      const env = $("#quickEnv").value;
+      const device = $("#quickDevice").value;
+
+      let db = estimateDbFromVolume(volume, device);
+
+      // ortam düzeltmesi: gürültülü ortamda kullanıcı daha çok ses artırma eğiliminde olabilir
+      if (env === "mixed") db += 2;
+      if (env === "noisy") db += 5;
+      db = clamp(db, 45, 110);
+
+      const safeH = safeExposureHoursNIOSH(db);
+      let dose = safeH > 0 ? (hours / safeH) * 100 : 999;
+      dose = clamp(dose, 0, 999);
+
+      let score = 0;
+      // süre/şiddet
+      score += clamp((dose / 2.5), 0, 55);         // ana maruziyet etkisi
+      score += clamp((volume - 50) * 0.35, 0, 20); // yüksek ses ekstra risk
+      if (env === "mixed") score += 5;
+      if (env === "noisy") score += 10;
+      score = Math.round(clamp(score, 0, 100));
+
+      const risk = classifyRisk(score);
+      renderQuickPreview({ score, risk, db, dose, hours, safeH });
+    }
+
+    function riskLabelTR(key){
+      return {
+        low:"Düşük Risk",
+        medium:"Orta Risk",
+        high:"Yüksek Risk",
+        veryhigh:"Çok Yüksek Risk"
+      }[key] || "Bilinmiyor";
+    }
+
+    function classifyRisk(score){
+      if (score < 30) return { key:"low", label:riskLabelTR("low"), className:"risk-low" };
+      if (score < 55) return { key:"medium", label:riskLabelTR("medium"), className:"risk-mid" };
+      if (score < 75) return { key:"high", label:riskLabelTR("high"), className:"risk-high" };
+      return { key:"veryhigh", label:riskLabelTR("veryhigh"), className:"risk-veryhigh" };
+    }
+
+    function scoreColor(score){
+      if (score < 30) return "#22c55e";
+      if (score < 55) return "#f59e0b";
+      if (score < 75) return "#f97316";
+      return "#ef4444";
+    }
+
+    function setGauge(el, score, textEl, suffix = "") {
+      const deg = Math.round((clamp(score, 0, 100) / 100) * 360);
+      el.style.background = `conic-gradient(${scoreColor(score)} ${deg}deg, rgba(255,255,255,.08) ${deg}deg)`;
+      if (textEl) textEl.textContent = `${Math.round(score)}${suffix}`;
+    }
+
+    function renderQuickPreview(result){
+      setGauge($("#quickGauge"), result.score, $("#quickGaugeText"));
+      const badge = $("#quickRiskBadge");
+      badge.className = `risk-badge ${result.risk.className}`;
+      badge.textContent = result.risk.label;
+      $("#quickDbText").textContent = `~${result.db} dB tahmini`;
+
+      let summary = "";
+      const tips = [];
+      if (result.risk.key === "low") {
+        summary = "Günlük kulaklık kullanım alışkanlığınız şu an için görece güvenli görünüyor. Yine de düzenli mola ve ses kontrolü önemli.";
+        tips.push("Sesi mümkünse %60 altında tut", "Her 45–60 dk kısa mola ver", "Ayda 1 tekrar test yap");
+      } else if (result.risk.key === "medium") {
+        summary = "Orta düzey risk görülüyor. Özellikle ses seviyesi veya kullanım süresinde küçük azaltmalar bile puanı belirgin düşürebilir.";
+        tips.push("Sesi 1-2 kademe azalt", "Günlük süreyi kısaltmayı dene", "Gürültülü ortamda ANC / izolasyon kullan");
+      } else if (result.risk.key === "high") {
+        summary = "Yüksek risk eğilimi var. Süre + ses seviyesi kombinasyonu işitme sağlığı açısından daha dikkatli yönetilmelidir.";
+        tips.push("Süreyi azalt + mola sıklığını artır", "Gürültülü ortamda sesi yükseltmekten kaçın", "Tam testi doldur ve klinik değerlendirme düşün");
+      } else {
+        summary = "Çok yüksek risk düzeyi. Kulaklık kullanım alışkanlığınız ve maruziyetiniz işitme sağlığı açısından ciddi dikkat gerektirebilir.";
+        tips.push("Kullanımı geçici olarak azalt", "Belirti varsa klinik başvuru planla", "Tam değerlendirme ile detaylı rapor al");
+      }
+
+      $("#quickSummaryText").textContent = summary;
+      $("#quickTips").innerHTML = tips.map(t => `<span class="tag">${t}</span>`).join("");
+    }
+
+    $("#quickCalcBtn").addEventListener("click", quickRiskCalc);
+    $("#quickResetBtn").addEventListener("click", () => {
+      $("#quickHours").value = 3;
+      $("#quickVolume").value = 65;
+      $("#quickEnv").value = "mixed";
+      $("#quickDevice").value = "inear";
+      quickRiskCalc();
+    });
+
+    // ==============================
+    // Demo fill button (hero)
+    // ==============================
+    $("#demoFillBtn").addEventListener("click", () => {
+      fillAssessmentDemoData();
+      switchMainTab("tab-assessment");
+      document.getElementById("platform").scrollIntoView({ behavior: "smooth", block: "start" });
+      toast("success", "Demo veri dolduruldu", "Değerlendirme formu örnek değerlerle hazırlandı.");
+    });
+
+    // ==============================
+    // Wizard controls
+    // ==============================
+    const stepCards = $$("[data-step-card]");
+    const stepChips = $$("#stepper .step");
+    function updateWizardUI(){
+      stepCards.forEach(card => {
+        const s = Number(card.dataset.stepCard);
+        card.classList.toggle("hidden", s !== state.currentWizardStep);
+      });
+      stepChips.forEach(ch => {
+        const s = Number(ch.dataset.step);
+        ch.classList.toggle("active", s === state.currentWizardStep);
+        ch.classList.toggle("done", s < state.currentWizardStep);
+      });
+      $("#wizardStepText").textContent = String(state.currentWizardStep);
+      $("#wizardProgress").style.width = `${(state.currentWizardStep / 4) * 100}%`;
+
+      $("#prevStepBtn").disabled = state.currentWizardStep === 1;
+      $("#nextStepBtn").disabled = state.currentWizardStep === 4;
+      $("#submitAssessmentBtn").style.display = state.currentWizardStep === 4 ? "inline-flex" : "none";
+    }
+    updateWizardUI();
+
+    $("#prevStepBtn").addEventListener("click", () => {
+      if (state.currentWizardStep > 1) state.currentWizardStep--;
+      updateWizardUI();
+    });
+    $("#nextStepBtn").addEventListener("click", () => {
+      if (state.currentWizardStep < 4) state.currentWizardStep++;
+      updateWizardUI();
+    });
+    stepChips.forEach(ch => ch.addEventListener("click", () => {
+      state.currentWizardStep = Number(ch.dataset.step);
+      updateWizardUI();
+    }));
+
+    // Range display sync
+    function bindRange(id, outId) {
+      const range = $("#" + id);
+      const out = $("#" + outId);
+      const sync = () => out.textContent = range.value;
+      range.addEventListener("input", sync);
+      sync();
+    }
+    bindRange("a_dailyHours", "a_dailyHoursVal");
+    bindRange("a_volumePercent", "a_volumePercentVal");
+
+    function resetAssessmentForm() {
+      $("#assessmentForm").reset();
+      $("#a_dailyHours").value = 3;
+      $("#a_volumePercent").value = 65;
+      $("#a_environment").value = "mixed";
+      $("#a_anc").value = "anc_often";
+      $("#a_breakFreq").value = "60";
+      $("#a_breakDuration").value = "5";
+      $("#a_volumeLimit").value = "no";
+      $("#a_oneEarUse").value = "never";
+      $("#a_useType").value = "mixed";
+      $("#a_nightUse").value = "no";
+      $("#a_weeklyLoudEvents").value = "0";
+      $("#a_jobNoise").value = "none";
+      $("#a_goalScore").value = "35";
+      bindRange("a_dailyHours", "a_dailyHoursVal");
+      bindRange("a_volumePercent", "a_volumePercentVal");
+      state.currentWizardStep = 1;
+      updateWizardUI();
+    }
+    $("#resetAssessmentBtn").addEventListener("click", resetAssessmentForm);
+    $("#resetAssessmentBtn").click(); // initialize defaults
+
+    function fillAssessmentDemoData() {
+      $("#a_name").value = "Demo Kullanıcı";
+      $("#a_age").value = "24";
+      $("#a_jobNoise").value = "moderate";
+      $("#a_goalScore").value = "35";
+
+      $("#a_dailyHours").value = "5.5";
+      $("#a_volumePercent").value = "78";
+      $("#a_deviceType").value = "tws";
+      $("#a_useType").value = "mixed";
+      $("#a_nightUse").value = "sometimes";
+      $("#a_weeklyLoudEvents").value = "1";
+
+      $("#a_environment").value = "noisy";
+      $("#a_anc").value = "anc_sometimes";
+      $("#a_breakFreq").value = "90";
+      $("#a_breakDuration").value = "2";
+      $("#a_volumeLimit").value = "no";
+      $("#a_oneEarUse").value = "often";
+
+      $$('input[name="symptom"]').forEach(c => c.checked = false);
+      ["tinnitus","repeat","loudness"].forEach(v => {
+        const cb = $(`input[name="symptom"][value="${v}"]`);
+        if (cb) cb.checked = true;
+      });
+      $("#a_prevDiagnosis").value = "maybe";
+      $("#a_recentInfection").value = "no";
+      $("#a_note").value = "Toplu taşımada sesi yükseltiyorum. Son haftalarda çınlama fark ettim.";
+
+      $("#a_dailyHoursVal").textContent = $("#a_dailyHours").value;
+      $("#a_volumePercentVal").textContent = $("#a_volumePercent").value;
+    }
+
+    $("#seedDemoDataBtn").addEventListener("click", () => {
+      seedDemoAssessments();
+      renderHistoryTable();
+      drawAnalytics();
+      toast("success", "Demo ölçümler eklendi", "Geçmiş ve analitik sekmelerini inceleyebilirsiniz.");
+    });
+
+    // ==============================
+    // Risk Engine (Main)
+    // ==============================
+    function getSymptomsSelected() {
+      return $$('input[name="symptom"]:checked').map(c => c.value);
+    }
+
+    function readAssessmentForm() {
+      const fd = {
+        name: $("#a_name").value.trim(),
+        age: Number($("#a_age").value || 0),
+        jobNoise: $("#a_jobNoise").value,
+        goalScore: Number($("#a_goalScore").value || 35),
+
+        dailyHours: Number($("#a_dailyHours").value || 0),
+        volumePercent: Number($("#a_volumePercent").value || 0),
+        deviceType: $("#a_deviceType").value,
+        useType: $("#a_useType").value,
+        nightUse: $("#a_nightUse").value,
+        weeklyLoudEvents: Number($("#a_weeklyLoudEvents").value || 0),
+
+        environment: $("#a_environment").value,
+        anc: $("#a_anc").value,
+        breakFreq: Number($("#a_breakFreq").value || 999),
+        breakDuration: Number($("#a_breakDuration").value || 0),
+        volumeLimit: $("#a_volumeLimit").value,
+        oneEarUse: $("#a_oneEarUse").value,
+
+        symptoms: getSymptomsSelected(),
+        prevDiagnosis: $("#a_prevDiagnosis").value,
+        recentInfection: $("#a_recentInfection").value,
+        note: $("#a_note").value.trim()
+      };
+      return fd;
+    }
+
+    function riskEngine(fd) {
+      // 1) Tahmini dB
+      let estDb = estimateDbFromVolume(fd.volumePercent, fd.deviceType);
+
+      // 2) Ortam & kullanım türü etkileri (risk artışı dB eşdeğeri)
+      const envAdj = { quiet: 0, mixed: 2, noisy: 5, verynoisy: 8 }[fd.environment] ?? 0;
+      estDb += envAdj;
+
+      // 3) ANC/izolasyon etkisi (pratikte ses artırma ihtiyacını azaltma)
+      const ancAdj = { none: 0, passive: -2, anc_sometimes: -3, anc_often: -5 }[fd.anc] ?? 0;
+      estDb += ancAdj;
+
+      // 4) Kullanım amacı küçük etkiler
+      const useAdj = { music: 1, call: -2, gaming: 2, study: 0, mixed: 1 }[fd.useType] ?? 0;
+      estDb += useAdj;
+
+      // 5) Haftalık yüksek sesli etkinlik toplam stres etkisi
+      estDb += Math.min(fd.weeklyLoudEvents * 1.5, 4);
+
+      estDb = Math.round(clamp(estDb, 45, 110));
+
+      // Güvenli süre (NIOSH benzeri)
+      let safeHours = safeExposureHoursNIOSH(estDb);
+
+      // Mola etkisi: iyi mola alışkanlığı efektif maruziyeti biraz düşürür
+      let breakBenefitFactor = 1.0;
+      if (fd.breakFreq <= 30 && fd.breakDuration >= 5) breakBenefitFactor = 0.78;
+      else if (fd.breakFreq <= 45 && fd.breakDuration >= 5) breakBenefitFactor = 0.84;
+      else if (fd.breakFreq <= 60 && fd.breakDuration >= 5) breakBenefitFactor = 0.90;
+      else if (fd.breakFreq <= 90 && fd.breakDuration >= 2) breakBenefitFactor = 0.95;
+      else if (fd.breakFreq >= 999 || fd.breakDuration === 0) breakBenefitFactor = 1.05;
+
+      let effectiveHours = fd.dailyHours * breakBenefitFactor;
+
+      // Gece kullanım riski (davranış + toparlanma etkisi)
+      if (fd.nightUse === "sometimes") effectiveHours *= 1.06;
+      if (fd.nightUse === "often") effectiveHours *= 1.14;
+
+      // Tek kulaklık kullanım (dengesiz/ses artırma eğilimi) küçük etki
+      if (fd.oneEarUse === "sometimes") effectiveHours *= 1.03;
+      if (fd.oneEarUse === "often") effectiveHours *= 1.07;
+
+      let dosePct = clamp((effectiveHours / safeHours) * 100, 0, 999);
+
+      // --- Puan bileşenleri ---
+      let exposureScore = clamp(dosePct / 2.0, 0, 45); // en güçlü bileşen
+      let volumeScore = clamp((fd.volumePercent - 50) * 0.45, 0, 20);
+      let durationScore = clamp((fd.dailyHours - 2) * 3.5, 0, 18);
+
+      let environmentScore = 0;
+      if (fd.environment === "mixed") environmentScore += 4;
+      if (fd.environment === "noisy") environmentScore += 8;
+      if (fd.environment === "verynoisy") environmentScore += 12;
+
+      let behaviorPenalty = 0;
+      // volume limiter
+      if (fd.volumeLimit === "no") behaviorPenalty += 4;
+      if (fd.volumeLimit === "dontknow") behaviorPenalty += 2;
+
+      // ANC yoksa ve gürültülü ortam varsa ekstra
+      if ((fd.environment === "noisy" || fd.environment === "verynoisy") && (fd.anc === "none")) behaviorPenalty += 6;
+      else if ((fd.environment === "noisy" || fd.environment === "verynoisy") && fd.anc === "passive") behaviorPenalty += 3;
+
+      // mola davranışı
+      if (fd.breakFreq >= 999) behaviorPenalty += 8;
+      else if (fd.breakFreq >= 90) behaviorPenalty += 5;
+      else if (fd.breakFreq >= 60) behaviorPenalty += 2;
+      if (fd.breakDuration >= 5) behaviorPenalty -= 2;
+      if (fd.breakDuration >= 10) behaviorPenalty -= 3;
+
+      // iş gürültüsü
+      let occupationalScore = { none:0, low:2, moderate:5, high:8 }[fd.jobNoise] ?? 0;
+
+      // semptom puanı
+      const symptomWeights = {
+        tinnitus: 10,
+        muffled: 8,
+        earpain: 6,
+        repeat: 9,
+        loudness: 7,
+        dizziness: 8
+      };
+      let symptomScore = fd.symptoms.reduce((acc, s) => acc + (symptomWeights[s] || 0), 0);
+      symptomScore = clamp(symptomScore, 0, 28);
+
+      // tanı/öykü etkisi
+      let historyScore = 0;
+      if (fd.prevDiagnosis === "maybe") historyScore += 6;
+      if (fd.prevDiagnosis === "yes") historyScore += 12;
+      if (fd.recentInfection === "recent") historyScore += 4;
+      if (fd.recentInfection === "frequent") historyScore += 7;
+
+      // yaşa göre farkındalık (çok sınırlı, yaş ayrımcılığı olmadan)
+      let ageAdjustment = 0;
+      if (fd.age && fd.age < 16 && fd.volumePercent > 70) ageAdjustment += 4;
+      if (fd.age && fd.age > 55 && fd.symptoms.length > 0) ageAdjustment += 3;
+
+      let rawScore =
+        exposureScore +
+        volumeScore +
+        durationScore +
+        environmentScore +
+        behaviorPenalty +
+        occupationalScore +
+        symptomScore +
+        historyScore +
+        ageAdjustment;
+
+      rawScore = clamp(rawScore, 0, 100);
+      const score = Math.round(rawScore);
+      const risk = classifyRisk(score);
+
+      // Klinik uyarıları ve öneriler
+      const alerts = [];
+      const tips = [];
+
+      // kritik semptomlar
+      if (fd.symptoms.includes("tinnitus")) alerts.push("Kulak çınlaması bildirildi. Devam ediyorsa odyolojik değerlendirme önerilir.");
+      if (fd.symptoms.includes("repeat")) alerts.push("Konuşmaları tekrar ettirme ihtiyacı belirtildi. İşitme değerlendirmesi planlanabilir.");
+      if (fd.prevDiagnosis === "yes") alerts.push("Daha önce tanı öyküsü var. Dijital skor düşük olsa bile klinik takip önemlidir.");
+      if (fd.recentInfection === "frequent") alerts.push("Sık tekrar eden kulak problemi bildirildi. Klinik muayene önerilir.");
+      if (risk.key === "high" || risk.key === "veryhigh") alerts.push("Risk puanı yüksek/çok yüksek. Kullanım alışkanlığı kısa sürede düzenlenmeli.");
+      if (dosePct > 100) alerts.push("Tahmini maruziyet dozu güvenli seviyeyi aşıyor olabilir.");
+
+      // öneriler
+      if (fd.volumePercent > 60) tips.push("Ses seviyesini 1–2 kademe azaltın; küçük düşüşler risk puanını belirgin azaltabilir.");
+      if (fd.dailyHours > 3) tips.push("Günlük kullanım süresini bloklara bölün; her blok arası kısa mola planlayın.");
+      if (fd.environment === "noisy" || fd.environment === "verynoisy") {
+        if (fd.anc === "none" || fd.anc === "passive") tips.push("Gürültülü ortamda ses yükseltmek yerine ANC veya daha iyi izolasyon tercih edin.");
+      }
+      if (fd.breakFreq >= 90 || fd.breakFreq === 999) tips.push("En geç 45–60 dakikada bir kısa mola vermeyi alışkanlık haline getirin.");
+      if (fd.volumeLimit !== "yes") tips.push("Telefonunuzdaki ses sınırı / güvenli dinleme uyarılarını etkinleştirin.");
+      if (fd.nightUse !== "no") tips.push("Gece kulaklık kullanımını azaltın; kulağın toparlanması için sessiz dönem bırakın.");
+      if (fd.weeklyLoudEvents > 0) tips.push("Yüksek sesli etkinlik günlerinde kulaklık maruziyetini azaltarak toplam yükü dengeleyin.");
+      if (fd.symptoms.length) tips.push("Semptomlar devam ederse klinikte odyolojik değerlendirme için randevu alın.");
+
+      if (!tips.length) {
+        tips.push("Mevcut alışkanlıklarınız iyi görünüyor. Bu düzeni koruyup aylık kontrol testi yapabilirsiniz.");
+      }
+
+      // puan bileşenleri breakdown
+      const components = [
+        { label: "Maruziyet (süre+dB)", value: Math.round(exposureScore), max: 45 },
+        { label: "Ses seviyesi katkısı", value: Math.round(volumeScore), max: 20 },
+        { label: "Kullanım süresi katkısı", value: Math.round(durationScore), max: 18 },
+        { label: "Ortam gürültüsü", value: Math.round(environmentScore), max: 12 },
+        { label: "Davranış & koruma", value: Math.round(Math.max(behaviorPenalty, 0)), max: 18 },
+        { label: "İş/okul gürültü etkisi", value: Math.round(occupationalScore), max: 8 },
+        { label: "Semptom etkisi", value: Math.round(symptomScore), max: 28 },
+        { label: "Öykü / tanı etkisi", value: Math.round(historyScore), max: 12 }
+      ];
+
+      // summary
+      let summary = "";
+      if (risk.key === "low") {
+        summary = "Risk düzeyi düşük görünüyor. Koruyucu alışkanlıkların sürdürülmesi ve periyodik tekrar test önerilir.";
+      } else if (risk.key === "medium") {
+        summary = "Orta düzey risk tespit edildi. Süre, ses ve mola alışkanlığında küçük düzenlemelerle skor düşürülebilir.";
+      } else if (risk.key === "high") {
+        summary = "Yüksek risk düzeyi. Kullanım alışkanlığında planlı azaltma ve semptom varsa klinik değerlendirme önerilir.";
+      } else {
+        summary = "Çok yüksek risk düzeyi. Dijital farkındalık sonucu klinik değerlendirme ihtiyacını güçlendirir.";
+      }
+
+      return {
+        score,
+        risk,
+        estDb,
+        safeHours: Number(safeHours.toFixed(2)),
+        effectiveHours: Number(effectiveHours.toFixed(2)),
+        dosePct: Number(dosePct.toFixed(1)),
+        summary,
+        tips,
+        alerts,
+        components,
+        meta: {
+          symptomCount: fd.symptoms.length,
+          volumePercent: fd.volumePercent,
+          dailyHours: fd.dailyHours,
+          environment: fd.environment,
+          anc: fd.anc
+        }
+      };
+    }
+
+    // ==============================
+    // Assessment submit/save
+    // ==============================
+    function getActiveUserIdOrGuest() {
+      return state.session?.userId || "guest";
+    }
+
+    function saveAssessmentRecord(fd, result) {
+      const baseRecord = {
+        id: uid("asm"),
+        userId: getActiveUserIdOrGuest(),
+        createdAt: new Date().toISOString(),
+        score: result.score,
+        category: result.risk.key,
+        estDb: result.estDb,
+        safeHours: result.safeHours,
+        effectiveHours: result.effectiveHours,
+        dosePct: result.dosePct,
+        symptomCount: result.meta.symptomCount,
+        summary: result.summary,
+        formData: fd,
+        resultData: result
+      };
+
+      if (baseRecord.userId === "guest") {
+        state.guestAssessments.push(baseRecord);
+      } else {
+        state.assessments.push(baseRecord);
+      }
+      saveAll();
+      return baseRecord;
+    }
+
+    $("#assessmentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const fd = readAssessmentForm();
+
+      // temel doğrulama
+      if (fd.dailyHours < 0 || fd.dailyHours > 16) {
+        toast("error", "Form hatası", "Günlük kullanım saati 0–16 aralığında olmalı.");
+        return;
+      }
+      if (fd.volumePercent < 0 || fd.volumePercent > 100) {
+        toast("error", "Form hatası", "Ses seviyesi %0–100 aralığında olmalı.");
+        return;
+      }
+
+      const result = riskEngine(fd);
+      state.latestResult = { fd, result };
+      saveAssessmentRecord(fd, result);
+      renderReport();
+      renderHistoryTable();
+      drawAnalytics();
+
+      switchMainTab("tab-report");
+      toast("success", "Risk analizi tamamlandı", state.session ? "Kayıt hesabınıza kaydedildi." : "Misafir kaydı oluşturuldu (cihaz içinde).");
+
+      if (!state.session) {
+        toast("warn", "Misafir modundasınız", "Sonuçları kalıcı saklamak için giriş yapabilirsiniz.");
+      }
+    });
+
+    // ==============================
+    // Report rendering
+    // ==============================
+    function riskBadgeClassFromKey(key){
+      return {
+        low: "risk-low",
+        medium: "risk-mid",
+        high: "risk-high",
+        veryhigh: "risk-veryhigh"
+      }[key] || "risk-low";
+    }
+
+    function renderReport() {
+      const latest = getLatestRecordForCurrentContext();
+      if (!latest) {
+        $("#emptyReportBox").classList.remove("hidden");
+        $("#reportContent").classList.add("hidden");
+        return;
+      }
+
+      $("#emptyReportBox").classList.add("hidden");
+      $("#reportContent").classList.remove("hidden");
+
+      const result = latest.resultData || latest.result || latest;
+      const fd = latest.formData || latest.fd || {};
+
+      setGauge($("#reportScoreRing"), result.score, $("#reportScoreText"));
+      const rb = $("#reportRiskBadge");
+      rb.className = `risk-badge ${riskBadgeClassFromKey(result.risk.key)}`;
+      rb.textContent = result.risk.label;
+
+      $("#reportRiskCategoryTag").textContent = `Kategori: ${result.risk.label}`;
+      $("#reportSummaryText").textContent = result.summary;
+
+      $("#kpiDb").textContent = `${result.estDb} dB`;
+      $("#kpiHours").textContent = `${result.meta?.dailyHours ?? fd.dailyHours ?? "-"} sa`;
+      $("#kpiSafeHours").textContent = `${result.safeHours} sa`;
+      $("#kpiDose").textContent = `${result.dosePct}%`;
+
+      $("#reportBadges").innerHTML = `
+        <span class="tag">Ses: %${result.meta?.volumePercent ?? fd.volumePercent ?? "-"}</span>
+        <span class="tag">Semptom: ${result.meta?.symptomCount ?? fd.symptoms?.length ?? 0}</span>
+        <span class="tag">Ortam: ${humanizeEnv(fd.environment || result.meta?.environment)}</span>
+        <span class="tag">ANC: ${humanizeAnc(fd.anc || result.meta?.anc)}</span>
+      `;
+
+      $("#componentBreakdown").innerHTML = (result.components || []).map(c => `
+        <div class="report-item">
+          <span>${c.label}</span>
+          <span>${c.value} / ${c.max}</span>
+        </div>
+      `).join("");
+
+      $("#tipsList").innerHTML = (result.tips || []).map(t => `<li>${t}</li>`).join("");
+      const alerts = (result.alerts && result.alerts.length) ? result.alerts : ["Acil alarm düzeyi bir bulgu işaretlenmedi. Yine de semptom gelişirse klinik değerlendirme planlanmalıdır."];
+      $("#alertsList").innerHTML = alerts.map(a => `<li>${a}</li>`).join("");
+    }
+
+    function humanizeEnv(v){
+      return {
+        quiet:"Sessiz",
+        mixed:"Karışık",
+        noisy:"Gürültülü",
+        verynoisy:"Çok gürültülü"
+      }[v] || (v || "-");
+    }
+
+    function humanizeAnc(v){
+      return {
+        none:"Yok",
+        passive:"Pasif izolasyon",
+        anc_sometimes:"ANC bazen",
+        anc_often:"ANC sık"
+      }[v] || (v || "-");
+    }
+
+    $("#savePdfLikeBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    $("#copySummaryBtn").addEventListener("click", async () => {
+      const latest = getLatestRecordForCurrentContext();
+      if (!latest) {
+        toast("warn", "Sonuç yok", "Önce değerlendirme yapın.");
+        return;
+      }
+      const r = latest.resultData;
+      const fd = latest.formData;
+      const text = [
+        "Işık Odyoloji Merkezi - Kulaklık Risk Analizi Özeti",
+        `Tarih: ${formatDateTR(latest.createdAt)}`,
+        `Risk Skoru: ${r.score}/100`,
+        `Kategori: ${r.risk.label}`,
+        `Tahmini dB: ${r.estDb} dB`,
+        `Günlük Kullanım: ${fd.dailyHours} saat`,
+        `Güvenli Süre (tahmini): ${r.safeHours} saat`,
+        `Maruziyet Dozu: ${r.dosePct}%`,
+        `Semptom Sayısı: ${r.meta?.symptomCount ?? 0}`,
+        `Özet: ${r.summary}`,
+        "",
+        "Öneriler:",
+        ...r.tips.map((t, i) => `${i+1}. ${t}`),
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        toast("success", "Özet kopyalandı", "Rapor özeti panoya kopyalandı.");
+      } catch {
+        toast("error", "Kopyalama başarısız", "Tarayıcı izinlerini kontrol edin.");
+      }
+    });
+
+    // ==============================
+    // History data helpers
+    // ==============================
+    function getRecordsForCurrentContext() {
+      const user = getCurrentUser();
+      if (user) return state.assessments.filter(r => r.userId === user.id);
+      return state.guestAssessments;
+    }
+
+    function getLatestRecordForCurrentContext() {
+      const records = getRecordsForCurrentContext();
+      if (!records.length) return null;
+      return [...records].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+    }
+
+    function renderHistoryTable() {
+      const tbody = $("#historyTableBody");
+      let rows = [...getRecordsForCurrentContext()];
+
+      const catFilter = $("#historyCategoryFilter")?.value || "all";
+      const sort = $("#historySort")?.value || "newest";
+
+      if (catFilter !== "all") rows = rows.filter(r => r.category === catFilter);
+
+      rows.sort((a,b) => {
+        if (sort === "newest") return new Date(b.createdAt) - new Date(a.createdAt);
+        if (sort === "oldest") return new Date(a.createdAt) - new Date(b.createdAt);
+        if (sort === "scoredesc") return b.score - a.score;
+        if (sort === "scoreasc") return a.score - b.score;
+        return 0;
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="muted">Filtreye uygun kayıt bulunmuyor.</td></tr>`;
+        renderReport();
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${formatDateTR(r.createdAt)}</td>
+          <td><strong>${r.score}</strong></td>
+          <td>${categoryBadgeHTML(r.category)}</td>
+          <td>${r.estDb} dB</td>
+          <td>${r.formData?.dailyHours ?? "-"} sa</td>
+          <td>${r.safeHours} sa</td>
+          <td>${r.dosePct}%</td>
+          <td>${r.symptomCount}</td>
+          <td title="${escapeHtml(r.formData?.note || "")}">${escapeHtml((r.formData?.note || "").slice(0, 26) || "-")}</td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn" data-view-id="${r.id}" style="min-height:34px;padding:0 10px;">Görüntüle</button>
+              <button class="btn btn-danger" data-del-id="${r.id}" style="min-height:34px;padding:0 10px;">Sil</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+
+      $$("[data-view-id]", tbody).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.viewId;
+          const rec = getRecordsForCurrentContext().find(x => x.id === id);
+          if (!rec) return;
+          state.latestResult = { fd: rec.formData, result: rec.resultData };
+          renderReport();
+          switchMainTab("tab-report");
+          toast("success", "Kayıt yüklendi", "Seçilen geçmiş ölçüm raporu açıldı.");
+        });
+      });
+
+      $$("[data-del-id]", tbody).forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delId;
+          if (!confirm("Bu kaydı silmek istediğinize emin misiniz?")) return;
+
+          if (getCurrentUser()) {
+            state.assessments = state.assessments.filter(r => r.id !== id);
+          } else {
+            state.guestAssessments = state.guestAssessments.filter(r => r.id !== id);
+          }
+          saveAll();
+          renderHistoryTable();
+          drawAnalytics();
+          renderReport();
+          toast("success", "Kayıt silindi", "Seçilen ölçüm kaldırıldı.");
+        });
+      });
+
+      renderReport();
+    }
+
+    function categoryBadgeHTML(key) {
+      const label = riskLabelTR(key);
+      const cls = {
+        low:"b-low", medium:"b-mid", high:"b-high", veryhigh:"b-vhigh"
+      }[key] || "b-low";
+      return `<span class="badge ${cls}">${label}</span>`;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    $("#historyCategoryFilter").addEventListener("change", renderHistoryTable);
+    $("#historySort").addEventListener("change", renderHistoryTable);
+
+    $("#clearHistoryBtn").addEventListener("click", () => {
+      const records = getRecordsForCurrentContext();
+      if (!records.length) {
+        toast("warn", "Kayıt yok", "Temizlenecek geçmiş bulunmuyor.");
+        return;
+      }
+      if (!confirm("Seçili kullanıcı bağlamındaki tüm geçmiş kayıtlar silinsin mi?")) return;
+
+      if (getCurrentUser()) state.assessments = state.assessments.filter(r => r.userId !== state.session.userId);
+      else state.guestAssessments = [];
+
+      saveAll();
+      renderHistoryTable();
+      drawAnalytics();
+      renderReport();
+      toast("success", "Geçmiş temizlendi", "Tüm kayıtlar silindi.");
+    });
+
+    $("#exportJsonBtn").addEventListener("click", () => {
+      const rows = getRecordsForCurrentContext();
+      if (!rows.length) return toast("warn", "Kayıt yok", "Dışa aktarılacak veri yok.");
+      downloadTextFile(`isik-odyoloji-gecmis-${Date.now()}.json`, JSON.stringify(rows, null, 2), "application/json;charset=utf-8");
+      toast("success", "JSON indirildi", "Geçmiş kayıtlar JSON olarak indirildi.");
+    });
+
+    $("#exportCsvBtn").addEventListener("click", () => {
+      const rows = getRecordsForCurrentContext();
+      if (!rows.length) return toast("warn", "Kayıt yok", "Dışa aktarılacak veri yok.");
+
+      const headers = [
+        "Tarih","Skor","Kategori","Tahmini_dB","Gunluk_Saat","Guvenli_Sure","Maruziyet_Dozu","Semptom_Sayisi","Ortam","ANC","Ses_Yuzdesi","Not"
+      ];
+      const csvRows = [headers.join(";")];
+
+      rows.forEach(r => {
+        const fd = r.formData || {};
+        const vals = [
+          formatDateTR(r.createdAt),
+          r.score,
+          riskLabelTR(r.category),
+          r.estDb,
+          fd.dailyHours ?? "",
+          r.safeHours,
+          r.dosePct,
+          r.symptomCount,
+          humanizeEnv(fd.environment || ""),
+          humanizeAnc(fd.anc || ""),
+          fd.volumePercent ?? "",
+          (fd.note || "").replaceAll(";", ",")
+        ];
+        csvRows.push(vals.map(v => `"${String(v ?? "").replaceAll('"', '""')}"`).join(";"));
+      });
+
+      downloadTextFile(`isik-odyoloji-gecmis-${Date.now()}.csv`, csvRows.join("\n"), "text/csv;charset=utf-8");
+      toast("success", "CSV indirildi", "Geçmiş kayıtlar CSV olarak indirildi.");
+    });
+
+    // ==============================
+    // Analytics (Canvas, no library)
+    // ==============================
+    function getChartColors() {
+      const isLight = document.body.classList.contains("light");
+      return {
+        bg: isLight ? "#ffffff" : "#0f1f3c",
+        line: "#3b82f6",
+        line2: "#06b6d4",
+        text: isLight ? "#334155" : "#cbd5e1",
+        grid: isLight ? "rgba(15,23,42,.08)" : "rgba(255,255,255,.08)",
+        fill: isLight ? "rgba(59,130,246,.10)" : "rgba(59,130,246,.16)",
+        low: "#22c55e",
+        medium: "#f59e0b",
+        high: "#f97316",
+        veryhigh: "#ef4444"
+      };
+    }
+
+    function drawLineChart(canvas, data, labels) {
+      const ctx = canvas.getContext("2d");
+      const colors = getChartColors();
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0,0,W,H);
+
+      const pad = { l: 46, r: 16, t: 20, b: 36 };
+      const iw = W - pad.l - pad.r;
+      const ih = H - pad.t - pad.b;
+
+      // background
+      ctx.fillStyle = "transparent";
+      ctx.fillRect(0,0,W,H);
+
+      // axes + grid
+      ctx.strokeStyle = colors.grid;
+      ctx.lineWidth = 1;
+      ctx.font = "12px Inter, sans-serif";
+      ctx.fillStyle = colors.text;
+
+      const yTicks = [0,20,40,60,80,100];
+      yTicks.forEach(v => {
+        const y = pad.t + ih - (v/100)*ih;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(W-pad.r, y);
+        ctx.stroke();
+        ctx.fillText(String(v), 10, y+4);
+      });
+
+      if (!data.length) {
+        ctx.fillStyle = colors.text;
+        ctx.font = "14px Inter, sans-serif";
+        ctx.fillText("Henüz grafik verisi yok.", pad.l, pad.t + 20);
+        return;
+      }
+
+      const maxX = Math.max(data.length - 1, 1);
+
+      // x labels
+      labels.forEach((lab, i) => {
+        if (labels.length > 10 && i % Math.ceil(labels.length / 8) !== 0 && i !== labels.length - 1) return;
+        const x = pad.l + (i / maxX) * iw;
+        ctx.fillStyle = colors.text;
+        ctx.fillText(lab, x - 12, H - 12);
+      });
+
+      // area fill
+      ctx.beginPath();
+      data.forEach((val, i) => {
+        const x = pad.l + (i / maxX) * iw;
+        const y = pad.t + ih - (clamp(val,0,100) / 100) * ih;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      // close area
+      const lastX = pad.l + (data.length - 1) / maxX * iw;
+      ctx.lineTo(lastX, pad.t + ih);
+      ctx.lineTo(pad.l, pad.t + ih);
+      ctx.closePath();
+      ctx.fillStyle = colors.fill;
+      ctx.fill();
+
+      // line
+      ctx.beginPath();
+      data.forEach((val, i) => {
+        const x = pad.l + (i / maxX) * iw;
+        const y = pad.t + ih - (clamp(val,0,100) / 100) * ih;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = colors.line;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // points
+      data.forEach((val, i) => {
+        const x = pad.l + (i / maxX) * iw;
+        const y = pad.t + ih - (clamp(val,0,100) / 100) * ih;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.4, 0, Math.PI*2);
+        ctx.fillStyle = colors.line2;
+        ctx.fill();
+        ctx.strokeStyle = colors.bg;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      });
+    }
+
+    function drawBarChart(canvas, mapCounts) {
+      const ctx = canvas.getContext("2d");
+      const colors = getChartColors();
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0,0,W,H);
+
+      const pad = { l: 30, r: 16, t: 20, b: 42 };
+      const iw = W - pad.l - pad.r;
+      const ih = H - pad.t - pad.b;
+
+      const categories = ["low", "medium", "high", "veryhigh"];
+      const labels = categories.map(k => riskLabelTR(k));
+      const values = categories.map(k => mapCounts[k] || 0);
+      const maxVal = Math.max(...values, 1);
+
+      // grid
+      ctx.strokeStyle = colors.grid;
+      ctx.lineWidth = 1;
+      [0, .25, .5, .75, 1].forEach(r => {
+        const y = pad.t + ih - r * ih;
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(W-pad.r, y);
+        ctx.stroke();
+      });
+
+      const barW = iw / values.length * 0.58;
+      values.forEach((v, i) => {
+        const xCenter = pad.l + (i + 0.5) * (iw / values.length);
+        const h = (v / maxVal) * ih;
+        const x = xCenter - barW/2;
+        const y = pad.t + ih - h;
+
+        const color = colors[categories[i]];
+        // bar
+        ctx.fillStyle = color;
+        roundRect(ctx, x, y, barW, h, 10, true, false);
+
+        // value
+        ctx.fillStyle = colors.text;
+        ctx.font = "12px Inter, sans-serif";
+        ctx.fillText(String(v), xCenter - 4, y - 8);
+
+        // label
+        ctx.save();
+        ctx.translate(xCenter, H - 18);
+        ctx.rotate(0);
+        ctx.textAlign = "center";
+        ctx.fillText(labels[i].split(" ")[0], 0, 0);
+        ctx.restore();
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      if (w < 0) w = 0;
+      if (h < 0) h = 0;
+      r = Math.min(r, w/2, h/2);
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function drawAnalytics() {
+      const rows = [...getRecordsForCurrentContext()].sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+      // mini kpis
+      const total = rows.length;
+      const avg = total ? (rows.reduce((s,r)=>s+r.score,0)/total) : 0;
+      const last = total ? rows[total-1] : null;
+      const prev = total > 1 ? rows[total-2] : null;
+      const delta = (last && prev) ? (last.score - prev.score) : null;
+
+      $("#ak_total").textContent = String(total);
+      $("#ak_avg").textContent = total ? avg.toFixed(1) : "0";
+      $("#ak_lastCat").textContent = last ? riskLabelTR(last.category) : "-";
+      $("#ak_delta").textContent = delta === null ? "-" : `${delta > 0 ? "+" : ""}${delta}`;
+
+      const trendCanvas = $("#trendCanvas");
+      const distCanvas = $("#distCanvas");
+
+      const labels = rows.map((r, i) => {
+        const d = new Date(r.createdAt);
+        const day = String(d.getDate()).padStart(2,"0");
+        const mon = String(d.getMonth()+1).padStart(2,"0");
+        return `${day}.${mon}`;
+      });
+      const data = rows.map(r => r.score);
+      drawLineChart(trendCanvas, data, labels);
+
+      const counts = rows.reduce((acc, r) => {
+        acc[r.category] = (acc[r.category] || 0) + 1;
+        return acc;
+      }, {});
+      drawBarChart(distCanvas, counts);
+
+      // goal
+      const goalTarget = Number($("#a_goalScore").value || 35);
+      $("#goalTargetText").textContent = `${goalTarget}`;
+      if (last) {
+        $("#goalCurrentText").textContent = `${last.score}`;
+        const ratio = clamp((goalTarget / Math.max(last.score, 1)) * 100, 0, 100);
+        $("#goalBar").style.width = `${ratio}%`;
+
+        if (last.score <= goalTarget) {
+          $("#goalStatusText").textContent = "Hedef aralığındasınız. Düzeni koruyun ve periyodik kontrol yapın.";
+        } else {
+          const diff = last.score - goalTarget;
+          $("#goalStatusText").textContent = `Hedefin ${diff} puan üzerindesiniz. Ses/süre/mola düzenlemeleri ile düşürülebilir.`;
+        }
+      } else {
+        $("#goalCurrentText").textContent = "-";
+        $("#goalBar").style.width = "0%";
+        $("#goalStatusText").textContent = "Henüz veri yok.";
+      }
+
+      $("#goalReminderToggle").value = state.settings.reminderOn ? "on" : "off";
+    }
+
+    $("#goalReminderToggle").addEventListener("change", (e) => {
+      state.settings.reminderOn = e.target.value === "on";
+      saveAll();
+      toast("success", "Hatırlatma tercihi kaydedildi", state.settings.reminderOn ? "Haftalık tekrar testi önerisi açık." : "Hatırlatma kapatıldı.");
+    });
+
+    // ==============================
+    // Education FAQ accordion
+    // ==============================
+    $$(".faq-item").forEach(item => {
+      const btn = $(".faq-q", item);
+      const ans = $(".faq-a", item);
+      btn.addEventListener("click", () => {
+        const open = item.classList.contains("open");
+        if (open) {
+          item.classList.remove("open");
+          ans.style.maxHeight = null;
+        } else {
+          item.classList.add("open");
+          ans.style.maxHeight = ans.scrollHeight + "px";
+        }
+      });
+    });
+
+    // ==============================
+    // Clinic appointment local form
+    // ==============================
+    function renderAppointments() {
+      const box = $("#apptList");
+      if (!state.appointments.length) {
+        box.innerHTML = `<div class="muted">Henüz talep kaydı yok.</div>`;
+        return;
+      }
+      const rows = [...state.appointments].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+      box.innerHTML = rows.map(a => `
+        <div class="appt-item">
+          <div><strong>${escapeHtml(a.name)}</strong> • ${escapeHtml(a.phone)}</div>
+          <div class="muted">${formatDateTR(a.createdAt)}</div>
+          <div><strong>Tercih:</strong> ${a.date || "-"} ${a.time || ""}</div>
+          <div class="muted">${escapeHtml(a.reason || "-")}</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-danger" data-appt-del="${a.id}" style="min-height:34px;padding:0 10px;">Sil</button>
+          </div>
+        </div>
+      `).join("");
+
+      $$("[data-appt-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!confirm("Bu talep kaydını silmek istiyor musunuz?")) return;
+          state.appointments = state.appointments.filter(x => x.id !== btn.dataset.apptDel);
+          saveAll();
+          renderAppointments();
+          toast("success", "Talep kaydı silindi", "Kayıt kaldırıldı.");
+        });
+      });
+    }
+
+    $("#apptForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#apptName").value.trim();
+      const phone = $("#apptPhone").value.trim();
+      const date = $("#apptDate").value;
+      const time = $("#apptTime").value;
+      const reason = $("#apptReason").value.trim();
+
+      if (!name || !phone) {
+        toast("error", "Eksik bilgi", "Ad soyad ve telefon alanları zorunludur.");
+        return;
+      }
+
+      state.appointments.push({
+        id: uid("appt"),
+        createdAt: new Date().toISOString(),
+        name, phone, date, time, reason
+      });
+      saveAll();
+      $("#apptForm").reset();
+      renderAppointments();
+      toast("success", "Talep kaydedildi", "Demo sürümde cihaz içinde saklandı.");
+    });
+
+    $("#apptFormResetBtn").addEventListener("click", () => $("#apptForm").reset());
+
+    $("#clearApptsBtn").addEventListener("click", () => {
+      if (!state.appointments.length) return toast("warn", "Kayıt yok", "Temizlenecek talep bulunmuyor.");
+      if (!confirm("Tüm yerel talep kayıtları silinsin mi?")) return;
+      state.appointments = [];
+      saveAll();
+      renderAppointments();
+      toast("success", "Talep listesi temizlendi", "Tüm yerel kayıtlar silindi.");
+    });
+
+    // ==============================
+    // Demo seed assessment data
+    // ==============================
+    function seedDemoAssessments() {
+      const userId = getActiveUserIdOrGuest();
+      const targetList = userId === "guest" ? state.guestAssessments : state.assessments;
+
+      const seeds = [
+        { dailyHours: 5.5, volumePercent: 78, deviceType: "tws", useType:"mixed", nightUse:"sometimes", weeklyLoudEvents:1, environment:"noisy", anc:"anc_sometimes", breakFreq:90, breakDuration:2, volumeLimit:"no", oneEarUse:"often", jobNoise:"moderate", goalScore:35, symptoms:["tinnitus","repeat","loudness"], prevDiagnosis:"maybe", recentInfection:"no", age:24, name:"Demo Kullanıcı", note:"Toplu taşımada yüksek ses." },
+        { dailyHours: 4.0, volumePercent: 70, deviceType: "inear", useType:"music", nightUse:"no", weeklyLoudEvents:0, environment:"mixed", anc:"passive", breakFreq:60, breakDuration:5, volumeLimit:"no", oneEarUse:"sometimes", jobNoise:"low", goalScore:35, symptoms:["loudness"], prevDiagnosis:"no", recentInfection:"no", age:24, name:"Demo Kullanıcı", note:"Son hafta sesi azalttım." },
+        { dailyHours: 2.5, volumePercent: 58, deviceType: "overear", useType:"study", nightUse:"no", weeklyLoudEvents:0, environment:"quiet", anc:"anc_often", breakFreq:45, breakDuration:5, volumeLimit:"yes", oneEarUse:"never", jobNoise:"none", goalScore:35, symptoms:[], prevDiagnosis:"no", recentInfection:"no", age:24, name:"Demo Kullanıcı", note:"Daha kontrollü kullanım." }
+      ];
+
+      const now = Date.now();
+      seeds.forEach((fd, i) => {
+        const r = riskEngine(fd);
+        targetList.push({
+          id: uid("asm"),
+          userId,
+          createdAt: new Date(now - (2 - i) * 24 * 60 * 60 * 1000).toISOString(),
+          score: r.score,
+          category: r.risk.key,
+          estDb: r.estDb,
+          safeHours: r.safeHours,
+          effectiveHours: r.effectiveHours,
+          dosePct: r.dosePct,
+          symptomCount: r.meta.symptomCount,
+          summary: r.summary,
+          formData: fd,
+          resultData: r
+        });
+      });
+
+      saveAll();
+    }
+
+    // ==============================
+    // Misc buttons
+    // ==============================
+    $("#sideAuthBtn").addEventListener("click", openAuthModal);
+
+    // ==============================
+    // Initialization
+    // ==============================
+    function initQuick() {
+      quickRiskCalc();
+    }
+
+    function initMain() {
+      refreshAuthUI();
+      renderAppointments();
+      renderReport();
+      drawAnalytics();
+      initQuick();
+    }
+
+    initMain();
+
+    // ==============================
+    // Optional seeded demo if no data (commented out)
+    // ==============================
+    // if (!getRecordsForCurrentContext().length) seedDemoAssessments();
+
+    // ==============================
+    // Utilities exposed for debug (optional)
+    // ==============================
+    window.IOM_V5 = {
+      state,
+      riskEngine,
+      estimateDbFromVolume,
+      safeExposureHoursNIOSH,
+      quickRiskCalc,
+      fillAssessmentDemoData,
+      seedDemoAssessments
+    };
+
+    // Demo onboarding toast
+    setTimeout(() => {
+      toast("success", "V5 platform hazır", "Risk testi, kullanıcı hesabı, geçmiş ölçümler ve analitik panel aktif.");
+    }, 700);
+  </script>
+</body>
+</html>
